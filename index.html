@@ -806,6 +806,25 @@ body.dark .asst-chip{color:#a7e6d0;}
 .id-card-print-btn:hover{background:var(--teal-dark);}
 .id-card-download-btn{display:block;width:100%;padding:10px;background:var(--gold);color:#1a1306;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s;}
 .id-card-download-btn:hover{background:#9c701f;}
+
+/* Social event hub */
+.event-social-hero{background:linear-gradient(120deg,#073b30,#116b53);color:#fff;border-radius:20px;padding:24px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow-md)}
+.event-social-hero h2{color:#fff;font-size:26px;margin:5px 0}.event-social-hero p{color:rgba(255,255,255,.82);font-size:13px;margin:0}.event-social-kicker{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700;color:#e8c879}
+.event-social-actions{display:flex;gap:8px;flex-wrap:wrap}.event-social-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:22px;align-items:start}.event-social-feed,.event-social-sidebar{min-width:0}.event-social-sidebar{grid-column:2;grid-row:1}.event-social-feed{grid-column:1;grid-row:1}.event-social-sidebar .ev-card{flex-wrap:wrap}.event-social-sidebar .ev-actions{width:100%;margin-left:0}.event-social-sidebar .section-head h2,.event-social-feed .section-head h2{font-size:19px}
+.event-social-feed .event-album-card{padding:0;overflow:hidden}.event-social-feed .event-album-head{padding:16px 18px;margin:0;align-items:center;border-bottom:1px solid var(--line)}.event-social-feed .event-album-head h3{font-size:15px}.event-social-feed .event-album-stats{white-space:normal;text-align:right}.event-social-feed .event-album-grid{display:flex;flex-direction:column;gap:0}.event-social-feed .event-memory-card{border:0;border-radius:0;box-shadow:none;animation:none}.event-social-feed .event-memory-card+.event-memory-card{border-top:1px solid var(--line)}.event-social-feed .event-memory-card:hover{transform:none;box-shadow:none}.event-social-feed .event-memory-media-wrap{aspect-ratio:auto;max-height:620px;display:flex;justify-content:center;background:#eef1ed}.event-social-feed .event-memory-media{width:100%;height:auto;max-height:620px;object-fit:contain}.event-social-feed .event-memory-card:hover .event-memory-media{transform:none}.event-social-feed .event-memory-body{padding:15px 18px 18px}.event-social-feed .event-memory-title{font-family:inherit;font-size:15px;font-weight:700}.event-social-feed .event-memory-foot{border-top:1px solid var(--line);padding-top:12px}.event-social-feed .event-memory-caption{white-space:pre-wrap}
+@media(max-width:800px){.event-social-layout{grid-template-columns:1fr}.event-social-sidebar{grid-column:1;grid-row:1}.event-social-feed{grid-column:1;grid-row:2}.event-social-hero{align-items:flex-start;flex-direction:column;padding:20px}.event-social-hero h2{font-size:23px}}
+
+/* Events hub, adapted from the prototype */
+.hub{max-width:1060px;margin:0 auto;color:#1c1e21;font-family:system-ui,-apple-system,Segoe UI,sans-serif}.hub-top{background:#fff;border:1px solid #dadde1;border-radius:12px 12px 0 0;padding:14px 18px;display:flex;align-items:center;gap:12px}.hub-logo{width:44px;height:44px;border-radius:50%;object-fit:cover}.hub-brand{font-size:19px;font-weight:800;color:#075b48}.hub-brand small{display:block;color:#69747a;font-size:12px;font-weight:500}.hub-nav{display:flex;gap:6px;padding:8px;background:#fff;border:1px solid #dadde1;border-top:0;border-radius:0 0 12px 12px;margin-bottom:16px}.hub-nav button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;color:#626b73;font-weight:700;cursor:pointer}.hub-nav button[aria-current=page]{background:#e5f2eb;color:#08634b}.hub-columns{display:grid;grid-template-columns:minmax(0,640px) 260px;gap:16px;justify-content:center}.hub-card{background:#fff;border:1px solid #dadde1;border-radius:12px;margin-bottom:12px;overflow:hidden}.hub-welcome{display:flex;align-items:center;gap:16px;padding:18px;background:linear-gradient(135deg,#e8f5ed,#fff 75%)}.hub-welcome img{width:72px;height:72px;border-radius:50%}.hub-welcome h2{font:700 19px system-ui;margin:0 0 4px;color:#1c1e21}.hub-welcome p{margin:0;color:#5f6770;font-size:14px}.hub-composer{padding:16px;display:flex;align-items:center;gap:12px}.hub-avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#dbefe4;color:#08634b;font-weight:800}.hub-composer button{flex:1;text-align:left;border:0;border-radius:24px;padding:13px 18px;background:#f0f2f5;color:#46534e;font-size:14px;cursor:pointer}.hub-section-title{font:700 17px system-ui;margin:18px 2px 10px}.hub-post-head{display:flex;align-items:center;gap:10px;padding:14px 16px}.hub-post-head strong,.hub-post-head small{display:block}.hub-post-head small{font-size:12px;color:#68747b}.hub-post-text{padding:0 16px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.hub .event-memory-card{background:#fff;border:1px solid #dadde1;border-radius:12px;box-shadow:none;overflow:hidden;animation:none}.hub .event-memory-card:hover{transform:none;box-shadow:none}.hub .event-memory-media-wrap{aspect-ratio:auto;max-height:620px;background:#edf0ee}.hub .event-memory-media{width:100%;height:auto;max-height:620px;object-fit:contain}.hub .event-memory-card:hover .event-memory-media{transform:none}.hub .event-memory-overlay{display:none}.hub .event-memory-body{padding:10px 16px}.hub .event-memory-foot{margin:0}.hub-side-card{padding:16px}.hub-side-card h3{font:700 15px system-ui;margin:0 0 12px}.hub-side-card p{font-size:13px;color:#68747b;margin:0 0 10px}.hub-action{color:#08634b;background:#e5f2eb;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700}.hub-empty{padding:24px;text-align:center;color:#68747b;font-size:14px}.hub-events .ev-card{margin-bottom:12px}.hub-albums .event-album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-albums .event-memory-media-wrap{aspect-ratio:16/10}.hub-albums .event-memory-media{height:100%;object-fit:cover}@media(max-width:800px){.hub-columns{grid-template-columns:minmax(0,1fr)}.hub-side{grid-row:auto}.hub-side .hub-side-card{padding:12px 16px}.hub-welcome img{width:56px;height:56px}.hub-nav{position:sticky;top:0;z-index:5}.hub-albums .event-album-grid{grid-template-columns:1fr}}
+
+.hub-social{border-top:1px solid #e6e9e7;margin-top:8px;padding-top:8px}.hub-social-actions{display:flex;gap:8px}.hub-social-actions button{flex:1;background:#f4f6f5;border:0;border-radius:8px;padding:10px;cursor:pointer;color:#344a40;font-weight:600}.hub-social-actions button[aria-pressed=true]{color:#087b59;background:#e2f2e8}.hub-comments{border-top:1px solid #e6e9e7;margin-top:10px;padding-top:10px}.hub-comment{background:#f0f2f5;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}.hub-comment strong{display:block}.hub-comment-form{display:flex;gap:8px;margin-top:10px}.hub-comment-form input{flex:1;min-width:0;border:1px solid #dadde1;border-radius:20px;padding:10px}.hub-comment-form button{border:0;border-radius:8px;background:#075b48;color:white;padding:8px 14px}.hub-social-note{font-size:12px;color:#68747b;margin:8px 0}
+
+.hub-feature{position:relative;display:block;width:100%;height:250px;padding:0;text-align:left;border:0;border-radius:12px;overflow:hidden;background:#124a3a;cursor:pointer;margin-bottom:16px}.hub-feature img{width:100%;height:100%;object-fit:cover;display:block}.hub-feature:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.8))}.hub-feature-copy{position:absolute;z-index:1;bottom:0;left:0;right:0;padding:20px;color:#fff}.hub-feature-copy small{display:block;color:#f1d89d;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.hub-feature-copy strong{display:block;font-size:21px;margin:4px 0}.hub-feature-copy span{font-size:13px}.hub-post-head .hub-avatar{object-fit:cover}.hub-social-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px}.hub-social-actions svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}.hub-social-actions button[aria-pressed=true] svg{fill:currentColor}.hub-social-actions button:focus-visible,.hub-feature:focus-visible{outline:3px solid #d5a841;outline-offset:3px}@media(max-width:600px){.hub-feature{height:210px}}
+
+.hub-create{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.hub-create strong,.hub-create small{display:block}.hub-create small{color:#68747b;font-size:12px;margin-top:3px}.hub-create .hub-action{white-space:nowrap}@media(max-width:420px){.hub-create{align-items:flex-start;flex-direction:column}}
+.hub-logo,.hub-welcome img{border:2px solid #c69b42;box-shadow:0 0 0 2px rgba(198,155,66,.16)}
+
+.navlink[data-page="events"]{background:linear-gradient(110deg,#c59a3d,#ebcb76);color:#163c30;font-weight:800;border:1px solid rgba(255,235,174,.65);box-shadow:0 4px 14px rgba(0,0,0,.2);margin:5px 0}.navlink[data-page="events"] svg{opacity:1}.navlink[data-page="events"]:hover{background:linear-gradient(110deg,#e1bc64,#f4dea0);color:#10372b}.navlink[data-page="events"].active{background:#f5dc98;color:#10372b;box-shadow:inset 0 0 0 2px #fff1c4,0 4px 14px rgba(0,0,0,.2)}.navlink[data-page="events"]:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -930,6 +949,7 @@ body.dark .asst-chip{color:#a7e6d0;}
 </div>
 
   <button type="button" class="navlink active" data-page="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
+  <button type="button" class="navlink" data-page="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Event<span class="nav-dot hidden" id="dot-events"></span></button>
   <button type="button" class="navlink" data-page="profile" id="nav-profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>My profile</button>
   <button type="button" class="navlink" data-page="members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14c2.5.3 4.5 2.3 4.5 5"/></svg>Members</button>
   <button type="button" class="navlink" data-page="photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M21 16l-5-5-4.5 4.5L9 13l-6 6"/></svg>Members' Photos</button>
@@ -941,7 +961,6 @@ body.dark .asst-chip{color:#a7e6d0;}
   <button type="button" class="navlink" data-page="committee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 6.5.6-5 4.4 1.5 6.4L12 16l-6 3.4L7.5 13l-5-4.4L9 8z"/></svg>Executive Officers &amp; quorum</button>
   <button type="button" class="navlink" data-page="constitution"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 13h6M9 17h6M9 9h2"/></svg>Constitution</button>
   <div class="nav-divider"></div>
-  <button type="button" class="navlink" data-page="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Event<span class="nav-dot hidden" id="dot-events"></span></button>
   <button type="button" class="navlink" data-page="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/><path d="M8 8h8M8 12h5"/></svg>News &amp; notices<span class="nav-dot hidden" id="dot-news"></span></button>
   <button type="button" class="navlink" data-page="interactive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Polls &amp; voting</button>
   <button type="button" class="navlink" data-page="welfare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Welfare Affair<span class="nav-dot hidden" id="dot-welfare"></span></button>
@@ -955,7 +974,7 @@ body.dark .asst-chip{color:#a7e6d0;}
   <button type="button" class="navlink navlink-sm" onclick="exportBackup();closeMobileNav();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>Export snapshot</button>
   <div class="nav-divider"></div>
   <button type="button" class="navlink navlink-sm" onclick="toggleTheme()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A8.5 8.5 0 1111.2 3 6.6 6.6 0 0021 12.8z"/></svg><span id="theme-label">Dark mode</span></button>
-  <button type="button" class="navlink navlink-sm" onclick="lockApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Lock</button>
+  <button type="button" class="navlink navlink-sm" onclick="lockApp();closeMobileNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 17v3H5V4h5v3M14 8l4 4-4 4M8 12h10"/></svg>Log out</button>
   <div class="nav-foot">Records sync live across every device.<br/>Export snapshot saves a local copy for your own records.</div>
 </nav>
 <div id="nav-backdrop" onclick="closeMobileNav()"></div>
@@ -1956,7 +1975,7 @@ function navigate(page){
   render();
   closeMobileNav();
 }
-document.querySelectorAll('.navlink').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+document.querySelectorAll('.navlink[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 
 function toggleMobileNav(){
   document.getElementById('nav').classList.toggle('show');
@@ -4871,28 +4890,21 @@ function eventMemoryCardHtml(mem,index){
   const safeCaption=escHtml(mem.caption||'');
   const srcAttr=escHtml(mem.mediaUrl||'');
   const linkedEvent=(loadEvents().find(e=>e.id===mem.eventId)||{}).title||'Event';
+  const author=(DATA.members||[]).find(m=>m.id===mem.createdByMemberId);
+  const authorName=author&&author.name?author.name:'Oasis Club';
+  const avatar=author&&author.photo?'<img class="hub-avatar" src="'+escHtml(author.photo)+'" alt="">':'<div class="hub-avatar">'+escHtml(author?initials(authorName):'O')+'</div>';
+  const sharedDate=mem.createdAt?new Date(mem.createdAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):dateText;
   const mediaMarkup=isVideo
     ?'<video class="event-memory-media event-memory-video" controls playsinline preload="metadata" muted poster="" data-event-memory-media data-media-url="'+srcAttr+'" data-media-type="video"></video>'
     :'<img class="event-memory-media" alt="'+safeTitle+'" loading="lazy" data-event-memory-media data-media-url="'+srcAttr+'" data-media-type="image"/>';
-  return '<article class="event-memory-card" style="animation-delay:'+(index*35)+'ms;">'
-    +'<div class="event-memory-media-wrap">'
-    +mediaMarkup
-    +'<div class="event-memory-overlay">'
-    +'<span class="event-memory-badge">'+eventMemoryLabel(mem.mediaType)+'</span>'
-    +(mem.eventId?'<span class="event-memory-badge" style="background:rgba(184,134,46,.92);">'+escHtml(linkedEvent)+'</span>':'')
-    +'</div></div>'
-    +'<div class="event-memory-body">'
-    +'<div class="event-memory-title">'+safeTitle+'</div>'
-    +(dateText?'<div class="event-memory-meta">'+escHtml(dateText)+'</div>':'')
-    +(safeCaption?'<div class="event-memory-caption">'+safeCaption+'</div>':'<div class="event-memory-caption">Permanent memories from club events. Files are cached locally after first viewing so they can open offline later.</div>')
-    +'<div class="event-memory-foot">'
-    +'<div class="event-memory-actions">'
-    +'<button type="button" class="btn btn-sm" onclick="openEventMemory(\''+mem.id+'\')">Open</button>'
-    +(isOfc?'<button type="button" class="icon-btn" onclick="deleteEventMemory(\''+mem.id+'\')" title="Delete memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>':'')
-    +'</div>'
-    +(mem.caption?'<div class="cell-muted">Saved permanently</div>':'<div class="cell-muted">Cached for offline viewing</div>')
-    +'</div>'
-    +'</div></article>';
+  return '<article class="event-memory-card">'
+    +'<header class="hub-post-head">'+avatar+'<div><strong>'+escHtml(authorName)+'</strong><small>'+escHtml(sharedDate||'Club memory')+(mem.eventId?' &middot; '+escHtml(linkedEvent):'')+'</small></div></header>'
+    +'<div class="hub-post-text">'+(mem.mediaType==='text'?safeCaption:'<strong>'+safeTitle+'</strong>'+(safeCaption?'<br/>'+safeCaption:''))+'</div>'
+    +(mem.mediaType==='text'?'':'<div class="event-memory-media-wrap">'+mediaMarkup+'</div>')
+    +'<div class="event-memory-body"><div class="event-memory-foot"><div class="event-memory-actions">'
+    +(mem.mediaType==='text'?'':'<button type="button" class="btn btn-sm" onclick="openEventMemory(\''+mem.id+'\')">Open '+(isVideo?'video':'photo')+'</button>')
+    +(isOfc?'<button type="button" class="icon-btn" onclick="deleteEventMemory(\''+mem.id+'\')" aria-label="Delete memory">&#128465;</button>':'')
+    +'</div></div>'+eventMemorySocialHtml(mem.id)+'</div></article>';
 }
 function eventAlbumCardHtml(album,index){
   const meta=album.meta||{title:'Club memories',subtitle:'',stats:''};
@@ -4908,11 +4920,44 @@ function eventAlbumCardHtml(album,index){
     +'</div>'
     +'</article>';
 }
+let eventSocialLikes=[], eventSocialComments=[], eventSocialStatus='idle';
+let eventSocialOpen=new Set();
+function eventMemorySocialHtml(id){
+  if(eventSocialStatus!=='ready')return '<div class="hub-social-note">'+(eventSocialStatus==='loading'?'Loading likes and comments...':'Likes and comments are unavailable until the database setup is complete.')+'</div>';
+  const likes=eventSocialLikes.filter(x=>x.memory_id===id), comments=eventSocialComments.filter(x=>x.memory_id===id);
+  const liked=likes.some(x=>x.member_id===getCurrentMemberId()), open=eventSocialOpen.has(id), key=encodeURIComponent(id);
+  return '<div class="hub-social"><div class="hub-social-actions"><button type="button" aria-pressed="'+liked+'" onclick="setMemoryLike(decodeURIComponent(\''+key+'\'),'+(!liked)+')">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.3a5.5 5.5 0 0 0 0-7.8Z"/></svg>'+(liked?'Liked':'Like')+' ('+likes.length+')'+'</button><button type="button" aria-expanded="'+open+'" onclick="toggleMemoryComments(decodeURIComponent(\''+key+'\'))"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L4 20l.9-4A8.5 8.5 0 1 1 21 11.5Z"/></svg>Comments ('+comments.length+')</button></div>'
+    +(open?'<div class="hub-comments">'+comments.map(c=>{const m=(DATA.members||[]).find(x=>x.id===c.member_id);return '<div class="hub-comment"><strong>'+escHtml(m?m.name:'Club member')+'</strong>'+escHtml(c.body)+'</div>';}).join('')+'<form class="hub-comment-form" onsubmit="submitMemoryComment(event,decodeURIComponent(\''+key+'\'))"><input name="comment" maxlength="500" required placeholder="Write a comment..." aria-label="Write a comment"><button type="submit">Post</button></form></div>':'')+'</div>';
+}
+async function loadEventSocial(){
+  if(!sb){eventSocialStatus='error';return;}
+  eventSocialStatus='loading';
+  try{const [l,c]=await Promise.all([sb.from('event_memory_likes').select('memory_id,member_id'),sb.from('event_memory_comments').select('id,memory_id,member_id,body,created_at').order('created_at',{ascending:true})]);if(l.error||c.error)throw l.error||c.error;eventSocialLikes=l.data||[];eventSocialComments=c.data||[];eventSocialStatus='ready';}
+  catch(e){eventSocialStatus='error';}
+  if(currentPage==='events')render();
+}
+function toggleMemoryComments(id){if(eventSocialOpen.has(id))eventSocialOpen.delete(id);else eventSocialOpen.add(id);render();}
+async function setMemoryLike(id,liked){
+  const memberId=getCurrentMemberId(),pin=getCurrentAuthPin();if(!memberId||!pin){showToast('Please sign in to like a memory.');return;}
+  try{const {error}=await sb.rpc('set_event_memory_like',{p_memory_id:id,p_member_id:memberId,p_member_pin:pin,p_like:liked});if(error)throw error;await loadEventSocial();}catch(e){showToast('Could not save your like. Please try again.');}
+}
+async function submitMemoryComment(event,id){
+  event.preventDefault();const form=event.currentTarget,body=form.elements.comment.value.trim(),memberId=getCurrentMemberId(),pin=getCurrentAuthPin();if(!body||!memberId||!pin){showToast('Sign in and write a comment first.');return;}
+  const button=form.querySelector('button');button.disabled=true;
+  try{const {error}=await sb.rpc('add_event_memory_comment',{p_memory_id:id,p_member_id:memberId,p_member_pin:pin,p_body:body});if(error)throw error;await loadEventSocial();}catch(e){button.disabled=false;showToast('Could not post your comment. Please try again.');}
+}
+let eventHubView='feed';
+function openEventCreation(){
+  if(!isOfficerSessionNow()){showToast('Sign in with an officer PIN to create an event.');return;}
+  openAddEvent();
+}
+function setEventHubView(view){if(['feed','events','albums'].includes(view)){eventHubView=view;render();}}
 function pageEvents(){
   markSeen('events');
+  if(eventSocialStatus==='idle')setTimeout(()=>{if(eventSocialStatus==='idle')void loadEventSocial();},0);
   const evts=loadEvents();
   const memories=loadEventMemories();
-  const albums=buildEventAlbums(memories,evts);
+  const albums=buildEventAlbums(memories.filter(m=>m.mediaType!=='text'),evts);
   const isOfc=isOfficerSessionNow();
   const now=new Date(); now.setHours(0,0,0,0);
   const upcoming=evts.filter(e=>new Date(e.date+'T00:00:00')>=now).sort((a,b)=>a.date.localeCompare(b.date));
@@ -4938,43 +4983,28 @@ function pageEvents(){
       +'</div>'
       +'</div>';
   }
-  const heroLines={
-    top:'Event',
-    title:'Upcoming plans, permanent memories.',
-    body:'This page holds the club’s next events and functions at the top, then keeps photos and videos below as a lasting archive. Memories are saved to this device automatically so they open even when you are offline.'
-  };
-  let html='<section class="event-hero">'
-    +'<div class="event-hero-grid">'
-    +'<div><div class="event-hero-pill">Oasis Club archive</div><h2>'+escHtml(heroLines.title)+'</h2><p>'+escHtml(heroLines.body)+'</p>'
-    +'<div class="event-hero-note">'
-    +'<span class="event-hero-pill">'+upcoming.length+' upcoming event'+(upcoming.length===1?'':'s')+'</span>'
-    +'<span class="event-hero-pill">'+albums.length+' album'+(albums.length===1?'':'s')+'</span>'
-    +'<span class="event-hero-pill">Saved for offline</span>'
-    +'</div></div>'
-    +'<div class="event-hero-metrics">'
-    +'<div class="event-hero-metric"><span class="value">'+upcoming.length+'</span><span class="label">Upcoming events</span></div>'
-    +'<div class="event-hero-metric"><span class="value">'+memories.length+'</span><span class="label">Saved memories</span></div>'
-    +'<div class="event-hero-metric"><span class="value">'+albums.length+'</span><span class="label">Albums</span></div>'
-    +'</div>'
-    +'</div>'
-    +(isOfc?'<div class="section-actions" style="position:relative;z-index:1;margin-top:18px;">'
-      +'<button type="button" class="btn btn-primary" onclick="openAddEvent()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M12 5v14M5 12h14"/></svg>Add event</button>'
-      +'<button type="button" class="btn" onclick="openAddEventMemory()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add memory</button>'
-      +'</div>':'')
-    +'</section>';
-  html+='<section class="event-section"><div class="section-head"><div><h2>Upcoming events</h2><div class="sub">What is next on the club calendar</div></div>'
-    +(isOfc?'<div class="section-actions"><button type="button" class="btn btn-primary" onclick="openAddEvent()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M12 5v14M5 12h14"/></svg>Add event</button></div>':'')
-    +'</div>';
-  if(upcoming.length){html+='<div class="cards-stack">'+upcoming.map(evCard).join('')+'</div>';}
-  else{html+='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div class="title">No upcoming events</div><div class="hint">'+(isOfc?'Use the button above to add your first event.':'Nothing scheduled yet — check back soon.')+'</div></div>';}
-  if(past.length){html+='<details style="margin-top:20px"><summary style="cursor:pointer;font-size:13px;color:var(--ink-faint);padding:8px 0">Show '+past.length+' past event'+(past.length>1?'s':'')+'</summary>'+past.map(evCard).join('')+'</details>';}
-  html+='</section>';
-  html+='<section class="event-section"><div class="section-head"><div><h2>Memories</h2><div class="sub">Photos and videos from club events and functions, curated into albums and saved on your device for offline viewing.</div></div>'
-    +(isOfc?'<div class="section-actions"><button type="button" class="btn btn-primary" onclick="openAddEventMemory()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Upload memory</button></div>':'')
-    +'</div>';
-  if(albums.length){html+='<div class="event-albums">'+albums.map((album,i)=>eventAlbumCardHtml(album,i)).join('')+'</div>';}
-  else{html+='<div class="event-memory-shell"><div><strong>No memories yet</strong><small>Once photos or videos are added here, they will stay in the club record permanently and can be opened later even when the device is offline.</small></div></div>';}
-  html+='</section>';
+  const logo='icons/icon-192.png';
+  let html='<div class="hub"><header class="hub-top"><img class="hub-logo" src="'+logo+'" alt=""><div class="hub-brand">OASIS Events Hub<small>Oasis Club of Otun Ekiti</small></div></header>'
+    +'<nav class="hub-nav" aria-label="Events hub"><button type="button" '+(eventHubView==='feed'?'aria-current="page"':'')+' onclick="setEventHubView(\'feed\')">Feed</button><button type="button" '+(eventHubView==='events'?'aria-current="page"':'')+' onclick="setEventHubView(\'events\')">Events</button><button type="button" '+(eventHubView==='albums'?'aria-current="page"':'')+' onclick="setEventHubView(\'albums\')">Albums</button></nav>';
+  if(eventHubView==='feed'){
+    html+='<div class="hub-columns"><div class="hub-feed"><section class="hub-card hub-welcome"><img src="'+logo+'" alt=""><div><h2>Welcome to the Oasis Events Hub</h2><p>Share in the moments and gatherings that bring our club together.</p></div></section>';
+    html+='<div class="hub-card hub-create"><div><strong>Planning a club event?</strong><small>Bring members together for the next gathering.</small></div><button type="button" class="hub-action" onclick="openEventCreation()">+ Create event</button></div>';
+    html+='<div class="hub-card hub-composer"><span class="hub-avatar">O</span><button type="button" onclick="openMemberFeedPost()">Share something with the club...</button></div>';
+    if(isOfc)html+='<div class="hub-card hub-composer"><span class="hub-avatar">O</span><button type="button" onclick="openAddEventMemory()">Share a photo or video from an event...</button></div>';
+    const feed=memories.slice().sort((a,b)=>new Date(b.createdAt||b.eventDate||0)-new Date(a.createdAt||a.eventDate||0));
+    const featured=feed.find(m=>m.mediaType==='image'&&m.mediaUrl);
+    if(featured){const featureEvent=evts.find(e=>e.id===featured.eventId);const featureDate=featured.eventDate?new Date(featured.eventDate+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';html+='<button type="button" class="hub-feature" onclick="openEventMemory(decodeURIComponent(\''+encodeURIComponent(featured.id)+'\'))"><img alt="" data-event-memory-media data-media-url="'+escHtml(featured.mediaUrl)+'" data-media-type="image"><span class="hub-feature-copy"><small>Featured memory</small><strong>'+escHtml(featureEvent?featureEvent.title:(featured.title||'Club memories'))+'</strong><span>'+escHtml(featureDate||'Explore this moment')+'</span></span></button>';}
+    html+='<h2 class="hub-section-title">Club memories</h2>';
+    html+=feed.length?feed.map((m,i)=>eventMemoryCardHtml(m,i)).join(''):'<div class="hub-card hub-empty">No memories yet. Photos and videos shared by the club will appear here.</div>';
+    html+='</div><aside class="hub-side"><div class="hub-card hub-side-card"><h3>Upcoming events</h3>'+(upcoming.length?'<p>'+escHtml(upcoming[0].title)+' &middot; '+escHtml(upcoming[0].date)+'</p>':'<p>No upcoming events scheduled.</p>')+'<button type="button" class="hub-action" onclick="setEventHubView(\'events\')">View events</button></div><div class="hub-card hub-side-card"><h3>Club albums</h3><p>'+albums.length+' album'+(albums.length===1?'':'s')+' &middot; '+memories.length+' photos and videos</p><button type="button" class="hub-action" onclick="setEventHubView(\'albums\')">View albums</button></div></aside></div>';
+  }else if(eventHubView==='events'){
+    html+='<div class="hub-columns"><div class="hub-events"><div class="section-head"><div><h2>Events</h2><div class="sub">Upcoming and past club gatherings</div></div>'+'<button type="button" class="btn btn-primary" onclick="openEventCreation()">+ Create event</button>'+'</div><h3 class="hub-section-title">Upcoming</h3>';
+    html+=upcoming.length?upcoming.map(evCard).join(''):'<div class="hub-card hub-empty">No upcoming events scheduled.</div>';
+    html+='<h3 class="hub-section-title">Past events</h3>'+(past.length?past.map(evCard).join(''):'<div class="hub-card hub-empty">No past events yet.</div>')+'</div></div>';
+  }else{
+    html+='<div class="hub-columns"><div class="hub-albums"><div class="section-head"><div><h2>Albums</h2><div class="sub">Photos and videos from club gatherings</div></div>'+(isOfc?'<button type="button" class="btn btn-primary" onclick="openAddEventMemory()">+ Add memory</button>':'')+'</div>'+(albums.length?albums.map((album,i)=>eventAlbumCardHtml(album,i)).join(''):'<div class="hub-card hub-empty">No albums yet.</div>')+'</div></div>';
+  }
+  html+='</div>';
   setTimeout(()=>{void hydrateEventMemoryMedia();void warmEventMemoryCache();},0);
   return html;
 }
@@ -5012,6 +5042,22 @@ async function warmEventMemoryCache(){
     }
   })().finally(()=>{eventMemoriesWarmupPromise=null;});
   return eventMemoriesWarmupPromise;
+}
+
+function openMemberFeedPost(){
+  if(!getCurrentMemberId()){showToast('Sign in with your member PIN to create a post.');return;}
+  openModal('<h3>Create a post</h3><div class="field"><label for="hub-post-body">Share with the club</label><textarea id="hub-post-body" rows="5" maxlength="2000" placeholder="Write your post..."></textarea></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button type="button" class="btn btn-primary" onclick="submitMemberFeedPost()">Post</button></div>');
+}
+async function submitMemberFeedPost(){
+  const field=document.getElementById('hub-post-body'),body=field?field.value.trim():'',memberId=getCurrentMemberId(),pin=getCurrentAuthPin();
+  if(!body){showToast('Write something before posting.');return;}
+  if(!memberId||!pin){showToast('Sign in with your member PIN to create a post.');return;}
+  const button=document.querySelector('#modal-content .btn-primary');if(button)button.disabled=true;
+  try{
+    const id=uid();const {error}=await sb.rpc('add_member_feed_post',{p_id:id,p_member_id:memberId,p_member_pin:pin,p_body:body});if(error)throw error;
+    const post={id,eventId:'',title:'',caption:body,mediaUrl:'',mediaPath:'',mediaType:'text',posterUrl:'',eventDate:'',createdByMemberId:memberId,createdAt:new Date().toISOString()};
+    const next=[post,...loadEventMemories().filter(m=>m.id!==id)];DATA.eventMemories=next;saveEventMemories(next);closeModal();eventHubView='feed';render();showToast('Post shared.');
+  }catch(e){if(button)button.disabled=false;showToast('Could not share the post. Check the database setup and try again.');}
 }
 
 function openAddEvent(){
@@ -5073,9 +5119,10 @@ async function submitAddEventMemory(){
       if(uploadError)throw uploadError;
       const {data:urlData}=sb.storage.from(bucket).getPublicUrl(path);
       const mediaUrl=urlData.publicUrl;
+      const memoryId=uid();
       const {error:rpcError}=await sb.rpc('add_event_memory',{
         p_officer_pin:pin,
-        p_id:uid(),
+        p_id:memoryId,
         p_event_id:eventId||null,
         p_title:fallbackTitle,
         p_caption:caption,
@@ -5088,7 +5135,7 @@ async function submitAddEventMemory(){
       if(rpcError)throw rpcError;
       await cacheEventMediaBlob(mediaUrl,file);
       const createdAt=new Date().toISOString();
-      const memory={id:uid(),eventId:eventId||'',title:fallbackTitle,caption,mediaUrl,mediaPath:path,mediaType,posterUrl:'',eventDate:event?event.date:'',createdByMemberId,createdAt};
+      const memory={id:memoryId,eventId:eventId||'',title:fallbackTitle,caption,mediaUrl,mediaPath:path,mediaType,posterUrl:'',eventDate:event?event.date:'',createdByMemberId,createdAt};
       const next=[memory,...loadEventMemories()];
       DATA.eventMemories=next;
       saveEventMemories(next);
