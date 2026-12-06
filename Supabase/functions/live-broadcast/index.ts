@@ -11,7 +11,17 @@ const maxSeconds = 90 * 60;
 async function daily(path: string, method = 'GET', body?: unknown) {
   if (!dailyKey) throw new Error('Live video is not configured yet.');
   const res = await fetch('https://api.daily.co/v1'+path, {method, headers: {'Authorization': `Bearer ${dailyKey}`, 'Content-Type': 'application/json'}, ...(body ? {body: JSON.stringify(body)} : {})});
-  if (!res.ok) { console.error('Daily request failed', path, res.status); throw new Error('The video service is temporarily unavailable.'); }
+  if (method === 'DELETE' && res.status === 404) return {};
+  if (!res.ok) {
+    // Log a bounded, redacted diagnostic in the server logs, never the API key.
+    let detail = '';
+    try { const result = await res.json(); detail = [result.error, result.info].filter(x => typeof x === 'string').join(': ').slice(0, 500); } catch (_) { /* no JSON diagnostic */ }
+    if (dailyKey) detail = detail.split(dailyKey).join('[redacted]');
+    detail = detail.replace(/(token|key|authorization)\s*[:=]\s*\S+/gi, '$1=[redacted]');
+    console.error('Daily request failed', path === '/rooms' ? '/rooms' : '/room-or-token', res.status, detail);
+    throw new Error('The video service is temporarily unavailable.');
+  }
+  if (res.status === 204) return {};
   return await res.json();
 }
 
@@ -44,12 +54,14 @@ Deno.serve(async (req: Request) => {
     if (b.action === 'start') {
       const title=typeof b.title==='string' ? b.title.trim() : '';
       if (!title || title.length>120) return json({error:'Enter a title of up to 120 characters.'},400);
-      const roomName='oasis-'+crypto.randomUUID().replaceAll('-','');
+      const roomName='oasis-'+crypto.randomUUID().replaceAll('-','').slice(0,20);
       const {data: row,error} = await admin.from('club_broadcasts').insert({title,creator_id:memberId,room_name:roomName}).select().single();
       if (error) return json({error:'A broadcast may already be live. Please refresh and try again.'},409);
       try {
         const exp=Math.floor(new Date(row.created_at).getTime()/1000)+maxSeconds;
-        await daily('/rooms','POST',{name:roomName,privacy:'private',properties:{exp,eject_at_room_exp:true,max_participants:31,enable_chat:false}});
+        // Use the account's configured participant limit; Daily rejected 31 for
+        // this account. Confirm the effective capacity before a full club event.
+        await daily('/rooms','POST',{name:roomName,privacy:'private',properties:{exp,eject_at_room_exp:true,enable_chat:false}});
       } catch (e) {
         await admin.from('club_broadcasts').update({status:'ended',ended_at:new Date().toISOString()}).eq('id',row.id);
         throw e;
@@ -62,8 +74,8 @@ Deno.serve(async (req: Request) => {
       if (!row) return json({error:'This broadcast has ended.'},404);
       if (b.action === 'end') {
         if (row.creator_id!==memberId) return json({error:'Only the creator can end this broadcast.'},403);
-        // Expiring the room ejects connected participants and prevents rejoining.
-        await daily('/rooms/'+encodeURIComponent(row.room_name),'POST',{properties:{exp:Math.floor(Date.now()/1000)-1,eject_at_room_exp:true}});
+        // Deleting the room disconnects its participants and prevents rejoining.
+        await daily('/rooms/'+encodeURIComponent(row.room_name),'DELETE');
         const {error: updateError}=await admin.from('club_broadcasts').update({status:'ended',ended_at:new Date().toISOString()}).eq('id',row.id).eq('status','live');
         if (updateError) throw updateError;
         return json({ok:true});

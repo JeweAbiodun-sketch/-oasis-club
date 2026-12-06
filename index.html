@@ -831,6 +831,269 @@ body.dark .asst-chip{color:#a7e6d0;}
 .broadcast-hub{padding:18px}.broadcast-hub-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.broadcast-hub h2{margin:0;color:#174c37;font-size:18px}.broadcast-hub p{color:#607167;font-size:13px}.broadcast-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #e8eee8}.broadcast-row strong,.broadcast-row small{display:block}.broadcast-row small{color:#63776a;margin-top:3px}.broadcast-live-label{color:#b32232;font-weight:800}.broadcast-video{width:100%;height:min(55vh,480px);min-height:240px;background:#172820;border-radius:12px;overflow:hidden}.broadcast-video iframe{width:100%;height:100%;border:0}.broadcast-conversation{max-height:210px;overflow:auto;background:#f5f7f3;border-radius:10px;padding:8px;margin:12px 0}.broadcast-message{padding:6px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}.broadcast-message strong{color:#24533b}.broadcast-compose{display:flex;gap:8px}.broadcast-compose input{flex:1;min-width:0;padding:10px;border:1px solid #d5ded5;border-radius:8px}.broadcast-reactions{display:flex;gap:8px;margin:10px 0}.broadcast-reactions button{font-size:20px;border:0;border-radius:8px;background:#edf5ee;padding:6px 12px;cursor:pointer}.broadcast-hint{font-size:12px;color:#617166}
 .hub-live{margin-top:14px;max-width:560px}.hub-live strong{color:#174c37}.hub-live p{font-size:12px;color:#5e7065;margin:5px 0 10px}.hub-live-frame{position:relative;width:100%;aspect-ratio:16/9;background:#172820;border-radius:10px;overflow:hidden}.hub-live-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.hub-live a{display:inline-block;margin-top:8px;color:#176044;font-size:13px;font-weight:700}.hub-events .ev-card-body{min-width:0}
 @media(max-width:800px){.hub-side{grid-row:auto}}
+/* ===== Events Hub v2: hero, countdown, RSVP, moments, timeline, albums, viewer ===== */
+.hub{--hx-ink:#173f30;--hx-card:#fff;--hx-line:#e8e7dc;--hx-soft:#f2f5ef;--hx-muted:#62746a;--hx-accent:#0f7a5c;--hx-accent-soft:#e3f1e8;--hx-bg:#f8f6ef}
+body.dark .hub{--hx-ink:#e4eee8;--hx-card:#24231e;--hx-line:#37352d;--hx-soft:#2d2c26;--hx-muted:#a4ada5;--hx-accent:#46c39e;--hx-accent-soft:#1a3a31;--hx-bg:#201f1a;color:var(--hx-ink)}
+body.dark .hub-top,body.dark .hub-nav{background:var(--hx-bg)}
+body.dark .hub-card,body.dark .hub .event-memory-card{background:var(--hx-card);border-color:var(--hx-line);box-shadow:none}
+body.dark .hub-brand,body.dark .hub .hub-section-title,body.dark .hub-side-card h3,body.dark .hub-share h3,body.dark .hub .broadcast-hub h2,body.dark .hub .section-head h2{color:var(--hx-ink)}
+body.dark .hub-nav button{color:var(--hx-muted)}
+body.dark .hub-nav button[aria-current=page],body.dark .hub-share-extra button,body.dark .hub-action{background:var(--hx-accent-soft);color:var(--hx-accent)}
+body.dark .hub-share-row .hub-share-prompt,body.dark .hub-social-actions button,body.dark .hub-comment,body.dark .broadcast-conversation{background:var(--hx-soft);color:var(--hx-ink)}
+body.dark .hub-post-head small,body.dark .hub-side-card p,body.dark .hub-empty,body.dark .hub .broadcast-hub p,body.dark .broadcast-row small{color:var(--hx-muted)}
+body.dark .hub .event-memory-media-wrap{background:#151512}
+body.dark .hub-social,body.dark .hub-comments,body.dark .broadcast-row{border-color:var(--hx-line)}
+body.dark .hub-comment-form input{background:var(--hx-soft);border-color:var(--hx-line);color:var(--hx-ink)}
+.hub-nav button{display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .2s,color .2s}
+.hub-nav-count{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#c69b42;color:#fff;font-size:11px;line-height:20px}
+:where(.hub,.mv,.cal-choices) svg:where(:not([fill])){width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Hero */
+.hx{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;margin-bottom:18px;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#1d6b51 0%,#0c3d2f 55%,#06261d 100%);box-shadow:0 24px 50px -28px rgba(6,38,29,.75);animation:hxRise .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes hxRise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.hx-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;mix-blend-mode:luminosity;z-index:-2}
+.hx-aurora{position:absolute;inset:-30%;z-index:-1;filter:blur(46px);opacity:.85;pointer-events:none}
+.hx-aurora i{position:absolute;width:55%;height:55%;border-radius:50%;animation:hxDrift 18s ease-in-out infinite alternate}
+.hx-aurora i:nth-child(1){left:8%;top:12%;background:radial-gradient(circle,rgba(46,196,140,.55),transparent 65%)}
+.hx-aurora i:nth-child(2){right:2%;top:2%;background:radial-gradient(circle,rgba(240,200,110,.42),transparent 65%);animation-duration:23s;animation-delay:-7s}
+.hx-aurora i:nth-child(3){left:32%;bottom:2%;background:radial-gradient(circle,rgba(70,150,205,.32),transparent 65%);animation-duration:27s;animation-delay:-13s}
+@keyframes hxDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(9%,7%) scale(1.16)}100%{transform:translate(-7%,-5%) scale(.94)}}
+.hx-rings{position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(240,212,141,.3);box-shadow:0 0 0 36px rgba(255,255,255,.025),0 0 0 72px rgba(255,255,255,.02);z-index:-1;pointer-events:none;animation:hxSpin 60s linear infinite}
+.hx-rings:before{content:'';position:absolute;top:50%;left:-4px;width:8px;height:8px;border-radius:50%;background:#f0d48d;box-shadow:0 0 14px 4px rgba(240,212,141,.7)}
+@keyframes hxSpin{to{transform:rotate(360deg)}}
+.hx-inner{position:relative;padding:28px 28px 24px}
+.hx-eyebrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f1d899}
+.hx-dot{width:8px;height:8px;border-radius:50%;background:#f1d899;animation:hxPulse 2s infinite}
+@keyframes hxPulse{0%{box-shadow:0 0 0 0 rgba(241,216,153,.6)}70%{box-shadow:0 0 0 10px rgba(241,216,153,0)}100%{box-shadow:0 0 0 0 rgba(241,216,153,0)}}
+.hx-type{margin-left:auto;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;letter-spacing:.06em;font-size:11px}
+.hub .hx-title,body.dark .hub .hx-title{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(27px,4.6vw,40px);line-height:1.1;margin:12px 0 14px;color:#fff;letter-spacing:-.01em;text-wrap:balance}
+.hx-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0}
+.hx-chips li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);font-size:13.5px;color:#eef6f1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hx-count{display:flex;gap:10px;margin:0 0 18px}
+.hx-unit{min-width:68px;padding:12px 8px 10px;text-align:center;border-radius:15px;background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 24px -16px rgba(0,0,0,.6);overflow:hidden}
+.hx-unit b{display:block;font:600 30px/1 'Source Serif 4',Georgia,serif;font-variant-numeric:tabular-nums;color:#fff}
+.hx-unit b.tick{animation:hxTick .45s cubic-bezier(.22,1,.36,1)}
+@keyframes hxTick{from{transform:translateY(-40%);opacity:.15}to{transform:none;opacity:1}}
+.hx-unit small{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.hx-count.is-now{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(224,72,72,.2);border:1px solid rgba(255,140,140,.45);font-weight:800;letter-spacing:.02em}
+.hx-live-dot{width:9px;height:9px;border-radius:50%;background:#ff5d5d;animation:hxPulseRed 1.6s infinite}
+@keyframes hxPulseRed{0%{box-shadow:0 0 0 0 rgba(255,93,93,.65)}70%{box-shadow:0 0 0 10px rgba(255,93,93,0)}100%{box-shadow:0 0 0 0 rgba(255,93,93,0)}}
+.hx-desc{margin:0 0 16px;color:#d7e8de;font-size:14.5px;line-height:1.6;max-width:58ch;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.hx-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hx .evx-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);color:#fff}
+.hx .evx-btn:hover{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.4)}
+.hx .evx-btn--primary{background:#f0d48d;border-color:#f0d48d;color:#173c2b}
+.hx .evx-btn--primary:hover{background:#f6e1a8;color:#173c2b}
+.hx-more{display:inline-block;margin-top:16px;background:none;border:0;color:#f1d899;font-weight:700;cursor:pointer;padding:4px 0}
+.hx-more:hover{text-decoration:underline}
+
+/* RSVP */
+.rsvp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;margin-top:12px;border-radius:16px;background:var(--hx-soft);border:1px solid var(--hx-line)}
+.hx .rsvp{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.14)}
+.rsvp-who{display:flex;align-items:center;gap:10px;min-width:0}
+.rsvp-faces{display:flex;padding-left:8px;flex:none}
+.rsvp-face{width:30px;height:30px;margin-left:-8px;border-radius:50%;border:2px solid var(--hx-card);object-fit:cover;display:grid;place-items:center;background:#dbefe4;color:#08634b;font-size:11px;font-weight:800;animation:rsvpPop .45s cubic-bezier(.34,1.56,.64,1) both}
+.rsvp-face:nth-child(2){animation-delay:.05s}.rsvp-face:nth-child(3){animation-delay:.1s}.rsvp-face:nth-child(4){animation-delay:.15s}.rsvp-face:nth-child(5){animation-delay:.2s}.rsvp-face:nth-child(6){animation-delay:.25s}
+@keyframes rsvpPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.hx .rsvp-face{border-color:#0d3f30}
+.rsvp-more{background:var(--hx-accent);color:#fff}
+.rsvp-line{font-size:13.5px;font-weight:600;color:var(--hx-muted)}
+.hx .rsvp-line{color:#e6f2eb}
+.rsvp-btns{display:flex;gap:8px}
+.rsvp-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--hx-accent);background:transparent;color:var(--hx-accent);font-weight:800;font-size:13.5px;cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.rsvp-btn:active{transform:scale(.94)}
+.rsvp-go[aria-pressed=true]{background:var(--hx-accent);color:#fff}
+.rsvp-maybe{border-color:var(--hx-line);color:var(--hx-muted)}
+.rsvp-maybe[aria-pressed=true]{background:var(--hx-ink);border-color:var(--hx-ink);color:var(--hx-card)}
+.hx .rsvp-btn{border-color:#f0d48d;color:#f0d48d}
+.hx .rsvp-go[aria-pressed=true]{background:#f0d48d;color:#173c2b}
+.hx .rsvp-maybe{border-color:rgba(255,255,255,.35);color:#fff}
+.hx .rsvp-maybe[aria-pressed=true]{background:#fff;border-color:#fff;color:#173c2b}
+.rsvp--past{background:none;border:0;padding:0}
+.rsvp--loading{height:58px;background:linear-gradient(90deg,var(--hx-soft),var(--hx-line),var(--hx-soft));background-size:200% 100%;animation:hxShimmer 1.4s linear infinite}
+.hx .rsvp--loading{background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.14),rgba(255,255,255,.05));background-size:200% 100%}
+@keyframes hxShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.evx-confetti{position:fixed;z-index:3000;width:0;height:0;pointer-events:none}
+.evx-confetti i{position:absolute;left:0;top:0;width:7px;height:11px;border-radius:2px;animation:evxConf 1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes evxConf{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 70px)) rotate(var(--r));opacity:0}}
+
+/* Buttons */
+.evx-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--hx-line);background:var(--hx-card);color:var(--hx-ink);font-weight:700;font-size:13px;text-decoration:none;cursor:pointer;transition:background .2s,transform .15s,border-color .2s,color .2s}
+.evx-btn:hover{border-color:var(--hx-accent);color:var(--hx-accent)}
+.evx-btn:active{transform:scale(.97)}
+.evx-btn--primary{background:var(--hx-accent);border-color:var(--hx-accent);color:#fff}
+.evx-btn--primary:hover{color:#fff;filter:brightness(1.08)}
+.evx-btn--wa svg{width:15px;height:15px}
+.evx-btn--icon{padding:8px 11px}
+.hub .evx-btn:focus-visible,.hub .rsvp-btn:focus-visible,.hub .evx-chip:focus-visible,.hub .mo-item:focus-visible,.hub .alx:focus-visible,.hub .hx-throw:focus-visible,.hub .ag-item:focus-visible,.mv button:focus-visible,.cal-choice:focus-visible{outline:3px solid #c69b42;outline-offset:3px}
+.cal-choices{display:grid;gap:10px;margin:14px 0 4px}
+.cal-choice{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;font:inherit}
+.cal-choice:hover{border-color:var(--teal)}
+.cal-choice svg{width:22px;height:22px;color:var(--teal)}
+.cal-choice strong,.cal-choice small{display:block}.cal-choice small{color:var(--ink-faint);font-size:12px;margin-top:2px}
+
+/* Moments strip */
+.mo{margin:4px 0 18px}
+.mo-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 10px}
+.hub .mo-head h2{font:700 17px system-ui,-apple-system,Segoe UI,sans-serif;margin:0;color:var(--hx-ink)}
+.mo-head button{background:none;border:0;color:var(--hx-accent);font-weight:700;cursor:pointer;padding:4px}
+.mo-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+.mo-row::-webkit-scrollbar{display:none}
+.mo-item{flex:none;width:78px;scroll-snap-align:start;background:none;border:0;padding:0;cursor:pointer;text-align:center;color:var(--hx-ink);border-radius:12px}
+.mo-ring{display:block;width:74px;height:74px;margin:0 auto 6px;padding:3px;border-radius:50%;background:conic-gradient(from 210deg,#f0d48d,#2fae84,#0f7a5c,#c69b42,#f0d48d);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.mo-item:hover .mo-ring{transform:scale(1.07) rotate(-5deg)}
+.mo-ring img,.mo-ring>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--hx-card);background:#174c39;color:#fff}
+.mo-play svg{width:22px;height:22px;fill:#fff;stroke:none}
+.mo-item small{display:block;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-add .mo-ring{background:var(--hx-line)}
+.mo-add .mo-ring>span{background:var(--hx-soft);color:var(--hx-accent);font-size:30px;font-weight:300}
+
+/* On this day */
+.hx-throw{position:relative;display:flex;align-items:flex-end;width:100%;height:200px;padding:0;margin-bottom:16px;border:0;border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;background:#21352b}
+.hx-throw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.3) saturate(1.1);transition:transform 6s ease}
+.hx-throw:hover img{transform:scale(1.08)}
+.hx-throw:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(20,14,4,.85))}
+.hx-throw-copy{position:relative;z-index:1;padding:18px 20px;color:#fff}
+.hx-throw-copy small{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(240,212,141,.94);color:#3a2a08;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.hx-throw-copy strong{display:block;font:600 22px/1.2 'Source Serif 4',Georgia,serif;margin:8px 0 4px}
+.hx-throw-copy>span{font-size:13px;opacity:.9}
+
+/* Side agenda */
+.ag-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px}
+.ag-item{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--hx-ink);border-radius:10px}
+.ag-tile,.evx-date{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:linear-gradient(150deg,var(--h1),var(--h2))}
+.ag-tile{flex:none;width:44px;height:50px;border-radius:12px}
+.ag-tile .evx-dow{font-size:8.5px}.ag-tile .evx-day{font-size:18px}.ag-tile .evx-mon{font-size:9px}
+.ag-copy{min-width:0}.ag-copy strong{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ag-copy small{color:var(--hx-muted);font-size:12px}
+.ag-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;padding:0;margin:0 0 10px;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:none}
+.ag-mosaic img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block}.ag-mosaic.n1 img{grid-column:1/3;aspect-ratio:16/10}.ag-mosaic.n3 img:first-child{grid-row:1/3}
+.hue-teal{--h1:#17865f;--h2:#0b4b39}.hue-slate{--h1:#44677c;--h2:#243a48}.hue-gold{--h1:#cf9f42;--h2:#86601d}.hue-rose{--h1:#d4694f;--h2:#8f3626}.hue-violet{--h1:#7d5cba;--h2:#47307d}
+
+/* Events timeline */
+.evx-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 0 4px;scrollbar-width:none}
+.evx-chips::-webkit-scrollbar{display:none}
+.evx-chip{flex:none;min-height:38px;padding:7px 14px;border-radius:999px;border:1px solid var(--hx-line);background:var(--hx-card);color:var(--hx-muted);font-weight:700;font-size:13px;cursor:pointer;transition:background .2s,color .2s}
+.evx-chip[aria-pressed=true]{background:var(--hx-ink);border-color:var(--hx-ink);color:var(--hx-card)}
+.evx-chip span{margin-left:7px;opacity:.65;font-weight:600}
+.hub .evx-month{display:flex;align-items:center;gap:10px;font:800 11.5px system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hx-muted);margin:18px 2px 12px}
+.evx-month:after{content:'';flex:1;height:1px;background:var(--hx-line)}
+.evx{position:relative;display:flex;gap:16px;padding:18px;margin-bottom:14px;background:var(--hx-card);border:1px solid var(--hx-line);border-radius:18px;box-shadow:0 5px 20px rgba(31,67,48,.05);animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both;transition:transform .2s,box-shadow .2s}
+.evx:hover{transform:translateY(-2px);box-shadow:0 16px 32px -16px rgba(31,67,48,.3)}
+.evx-date{flex:none;width:62px;height:74px;border-radius:16px;box-shadow:0 12px 22px -14px var(--h2)}
+.evx-dow{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.evx-day{font:600 27px/1.05 'Source Serif 4',Georgia,serif}
+.evx-mon{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.evx-body{flex:1;min-width:0}
+.evx-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.evx-type{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--h2);background:color-mix(in srgb,var(--h1) 15%,transparent)}
+body.dark .evx-type{color:color-mix(in srgb,var(--h1) 55%,#fff)}
+.evx-rel{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:#fff3d6;color:#7a5512}
+.evx-rel.is-today{background:#fde3e1;color:#a1281f}
+body.dark .evx-rel{background:#3a3019;color:#f0d48d}body.dark .evx-rel.is-today{background:#3d1f1c;color:#ff9c90}
+.hub .evx-title,body.dark .hub .evx-title{margin:0 0 6px;font:600 19px/1.25 'Source Serif 4',Georgia,serif;color:var(--hx-ink)}
+.evx-meta{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;padding:0;font-size:13px;color:var(--hx-muted)}
+.evx-meta li{display:inline-flex;align-items:center;gap:5px}
+.evx-meta svg{width:14px;height:14px}
+.evx-desc{font-size:13.5px;line-height:1.6;color:var(--hx-muted);margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.evx-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.evx--past .evx-date{filter:grayscale(.6) opacity(.85)}
+.evx-thumbs{display:flex;gap:6px;margin-top:12px;padding:0;background:none;border:0;cursor:pointer;border-radius:10px}
+.evx-thumbs img,.evx-thumbs .more{width:56px;height:56px;border-radius:11px;object-fit:cover;transition:transform .2s}
+.evx-thumbs:hover img{transform:translateY(-2px)}
+.evx-thumbs .more{display:grid;place-items:center;background:var(--hx-soft);color:var(--hx-accent);font-weight:800;font-size:13px}
+
+/* Albums */
+.hub-columns--wide{grid-template-columns:minmax(0,940px)}.alx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.alx{display:block;width:100%;padding:0;text-align:left;border:1px solid var(--hx-line);border-radius:18px;overflow:hidden;background:var(--hx-card);cursor:pointer;color:var(--hx-ink);animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both;transition:transform .2s,box-shadow .2s}
+.alx:hover{transform:translateY(-3px);box-shadow:0 18px 34px -18px rgba(31,67,48,.45)}
+.alx-mosaic{position:relative;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:190px;overflow:hidden;background:linear-gradient(135deg,#164c39,#c3a55d)}
+.alx-mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.alx:hover .alx-mosaic img{transform:scale(1.05)}
+.alx-mosaic img:first-child{grid-row:1/3}
+.alx-mosaic.n1 img{grid-column:1/3}
+.alx-mosaic.n2 img:nth-child(2){grid-row:1/3}
+.alx-empty{grid-column:1/3;grid-row:1/3;display:grid;place-items:center}
+.alx-empty svg{width:34px;height:34px;fill:#fff;stroke:none}
+.alx-count{position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.alx-label{display:block;padding:13px 15px 15px}
+.alx-label strong{display:block;font:600 16px/1.3 'Source Serif 4',Georgia,serif}
+.alx-label small{display:block;color:var(--hx-muted);font-size:12.5px;margin-top:3px}
+
+/* Feed photos: tap to open, double-tap to like */
+.hub img.event-memory-media{cursor:zoom-in}
+.heart-burst{position:absolute;left:50%;top:50%;z-index:4;width:104px;height:104px;margin:-52px 0 0 -52px;pointer-events:none;filter:drop-shadow(0 8px 20px rgba(0,0,0,.35));animation:heartBurst .85s cubic-bezier(.17,.89,.32,1.28) forwards}
+.heart-burst svg,.hub .heart-burst svg,.mv .heart-burst svg{width:100%;height:100%;fill:#ff4d6d;stroke:#fff;stroke-width:1}
+@keyframes heartBurst{0%{transform:scale(0);opacity:0}15%{transform:scale(1.2);opacity:1}30%{transform:scale(.95)}45%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.1) translateY(-24px);opacity:0}}
+.hub-social-actions button[aria-pressed=true]{color:#d81b50;background:#fde8ee}
+body.dark .hub-social-actions button[aria-pressed=true]{color:#ff7a9c;background:#3a1f27}
+.hub-social-actions button.just-liked svg{animation:likePop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes likePop{0%{transform:scale(.5)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
+
+/* Memory viewer */
+html.mv-open{overflow:hidden}
+.mv{position:fixed;inset:0;z-index:2000;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#07100c;color:#fff;opacity:0;pointer-events:none;transition:opacity .22s ease;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.mv.show{opacity:1;pointer-events:auto}
+.mv:empty{display:none}
+.mv-backdrop{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(42px) brightness(.35) saturate(1.3);z-index:0}
+.mv>:not(.mv-backdrop):not(.mv-nav){position:relative;z-index:1}
+.mv-top{padding:max(12px,env(safe-area-inset-top)) 14px 8px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.mv-bars{display:flex;gap:3px;margin-bottom:10px}
+.mv-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);transition:background .3s}
+.mv-bars i.on{background:#fff}
+.mv-head{display:flex;align-items:center;gap:10px}
+.mv-head .hub-avatar{width:38px;height:38px;font-size:13px;object-fit:cover;border:2px solid rgba(255,255,255,.6)}
+.mv-who{min-width:0;flex:1}
+.mv-who strong,.mv-who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-who small{color:rgba(255,255,255,.72);font-size:12px}
+.mv-count{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+.mv-close{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
+.mv-close svg,.mv-nav svg{width:22px;height:22px}
+.mv-stage{display:flex;align-items:center;justify-content:center;min-height:0;padding:0 10px;touch-action:none;overflow:hidden}
+.mv-media{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:mvIn .35s cubic-bezier(.22,1,.36,1);user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+video.mv-media{width:min(100%,960px);background:#000}
+@keyframes mvIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.mv-nav{position:absolute;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:2;transition:background .2s,opacity .2s}
+.mv-nav:hover{background:rgba(255,255,255,.26)}
+.mv-prev{left:16px}.mv-next{right:16px}
+.mv-nav:disabled{opacity:.2;cursor:default}
+@media(hover:none){.mv-nav{display:none}}
+.mv-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:14px 18px max(16px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.65),transparent)}
+.mv-caption{min-width:0;max-width:640px}
+.mv-caption strong{font:600 18px/1.3 'Source Serif 4',Georgia,serif}
+.mv-caption p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.84);max-height:4.6em;overflow:auto;white-space:pre-wrap}
+.mv-actions{display:flex;gap:8px;flex:none}
+.mv-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 15px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s}
+.mv-btn svg{width:20px;height:20px}
+.mv-btn[aria-pressed=true]{background:#ff4d6d}
+.mv-btn[aria-pressed=true] svg{fill:#fff}
+.mv-btn--static{cursor:default;background:rgba(255,255,255,.08);font-weight:600}
+.mv-top,.mv-foot{transition:opacity .2s}
+.mv.mv-clean .mv-top,.mv.mv-clean .mv-foot,.mv.mv-clean .mv-nav{opacity:0;pointer-events:none}
+.mv-stage{position:relative}
+
+@media(max-width:560px){
+  .hx{border-radius:18px}
+  .hx-inner{padding:22px 18px 20px}
+  .hx-type{margin-left:0}
+  .hx-count{gap:7px}
+  .hx-unit{min-width:0;flex:1;padding:10px 4px 8px}
+  .hx-unit b{font-size:25px}
+  .hx-actions .evx-btn{flex:1 1 auto;justify-content:center}
+  .rsvp-btns{width:100%}.rsvp-btn{flex:1;justify-content:center}
+  .evx{padding:14px;gap:12px}
+  .evx-date{width:52px;height:64px;border-radius:14px}
+  .evx-day{font-size:23px}
+  .alx-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .alx-mosaic{height:140px}
+  .mv-foot{flex-direction:column;align-items:stretch}
+}
+@media (prefers-reduced-motion: reduce){
+  .hx,.hx-aurora i,.hx-rings,.hx-dot,.hx-live-dot,.hx-unit b.tick,.evx,.alx,.rsvp-face,.mv-media,.heart-burst,.hub-social-actions button.just-liked svg,.rsvp--loading,.evx-confetti i{animation:none!important}
+  .hx-throw img,.alx-mosaic img,.mo-ring,.evx,.alx{transition:none!important}
+  .heart-burst{display:none}
+}
+
 .navlink[data-page="events"]{background:linear-gradient(110deg,#c59a3d,#ebcb76);color:#163c30;font-weight:800;border:1px solid rgba(255,235,174,.65);box-shadow:0 4px 14px rgba(0,0,0,.2);margin:5px 0}.navlink[data-page="events"] svg{opacity:1}.navlink[data-page="events"]:hover{background:linear-gradient(110deg,#e1bc64,#f4dea0);color:#10372b}.navlink[data-page="events"].active{background:#f5dc98;color:#10372b;box-shadow:inset 0 0 0 2px #fff1c4,0 4px 14px rgba(0,0,0,.2)}.navlink[data-page="events"]:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
@@ -1018,7 +1281,7 @@ body.dark .asst-chip{color:#a7e6d0;}
 <script>
 /* Bump this string every time you publish changes to GitHub.
    This is what tells everyone's app that a newer version exists. */
-const APP_VERSION='2026-11-01-5';
+const APP_VERSION='2026-12-06-1';
 const STORE_KEY='oasis-club-data-v1';
 let DATA={members:[
   {
@@ -4903,7 +5166,7 @@ function eventMemoryCardHtml(mem,index){
   const sharedDate=mem.createdAt?new Date(mem.createdAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):dateText;
   const mediaMarkup=isVideo
     ?'<video class="event-memory-media event-memory-video" controls playsinline preload="metadata" muted poster="" data-event-memory-media data-media-url="'+srcAttr+'" data-media-type="video"></video>'
-    :'<img class="event-memory-media" alt="'+safeTitle+'" loading="lazy" data-event-memory-media data-media-url="'+srcAttr+'" data-media-type="image"/>';
+    :'<img class="event-memory-media" alt="'+safeTitle+'" loading="lazy" draggable="false" onclick="onMemoryMediaTap(event,decodeURIComponent(\''+encodeURIComponent(mem.id)+'\'))" data-event-memory-media data-media-url="'+srcAttr+'" data-media-type="image"/>';
   return '<article class="event-memory-card">'
     +'<header class="hub-post-head">'+avatar+'<div><strong>'+escHtml(authorName)+'</strong><small>'+escHtml(sharedDate||'Club memory')+(mem.eventId?' &middot; '+escHtml(linkedEvent):'')+'</small></div></header>'
     +'<div class="hub-post-text">'+(mem.mediaType==='text'?safeCaption:'<strong>'+safeTitle+'</strong>'+(safeCaption?'<br/>'+safeCaption:''))+'</div>'
@@ -4928,12 +5191,12 @@ function eventAlbumCardHtml(album,index){
     +'</article>';
 }
 let eventSocialLikes=[], eventSocialComments=[], eventSocialStatus='idle';
-let eventSocialOpen=new Set();
+let eventSocialOpen=new Set(), eventJustLiked='';
 function eventMemorySocialHtml(id){
   if(eventSocialStatus!=='ready')return '<div class="hub-social-note">'+(eventSocialStatus==='loading'?'Loading likes and comments...':'Likes and comments are unavailable until the database setup is complete.')+'</div>';
   const likes=eventSocialLikes.filter(x=>x.memory_id===id), comments=eventSocialComments.filter(x=>x.memory_id===id);
   const liked=likes.some(x=>x.member_id===getCurrentMemberId()), open=eventSocialOpen.has(id), key=encodeURIComponent(id);
-  return '<div class="hub-social"><div class="hub-social-actions"><button type="button" aria-pressed="'+liked+'" onclick="setMemoryLike(decodeURIComponent(\''+key+'\'),'+(!liked)+')">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.3a5.5 5.5 0 0 0 0-7.8Z"/></svg>'+(liked?'Liked':'Like')+' ('+likes.length+')'+'</button><button type="button" aria-expanded="'+open+'" onclick="toggleMemoryComments(decodeURIComponent(\''+key+'\'))"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L4 20l.9-4A8.5 8.5 0 1 1 21 11.5Z"/></svg>Comments ('+comments.length+')</button></div>'
+  return '<div class="hub-social"><div class="hub-social-actions"><button type="button"'+(liked&&eventJustLiked===id?' class="just-liked"':'')+' aria-pressed="'+liked+'" onclick="setMemoryLike(decodeURIComponent(\''+key+'\'),'+(!liked)+')">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.3a5.5 5.5 0 0 0 0-7.8Z"/></svg>'+(liked?'Liked':'Like')+' ('+likes.length+')'+'</button><button type="button" aria-expanded="'+open+'" onclick="toggleMemoryComments(decodeURIComponent(\''+key+'\'))"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L4 20l.9-4A8.5 8.5 0 1 1 21 11.5Z"/></svg>Comments ('+comments.length+')</button></div>'
     +(open?'<div class="hub-comments">'+comments.map(c=>{const m=(DATA.members||[]).find(x=>x.id===c.member_id);return '<div class="hub-comment"><strong>'+escHtml(m?m.name:'Club member')+'</strong>'+escHtml(c.body)+'</div>';}).join('')+'<form class="hub-comment-form" onsubmit="submitMemoryComment(event,decodeURIComponent(\''+key+'\'))"><input name="comment" maxlength="500" required placeholder="Write a comment..." aria-label="Write a comment"><button type="submit">Post</button></form></div>':'')+'</div>';
 }
 async function loadEventSocial(){
@@ -4946,7 +5209,7 @@ async function loadEventSocial(){
 function toggleMemoryComments(id){if(eventSocialOpen.has(id))eventSocialOpen.delete(id);else eventSocialOpen.add(id);render();}
 async function setMemoryLike(id,liked){
   const memberId=getCurrentMemberId(),pin=getCurrentAuthPin();if(!memberId||!pin){showToast('Please sign in to like a memory.');return;}
-  try{const {error}=await sb.rpc('set_event_memory_like',{p_memory_id:id,p_member_id:memberId,p_member_pin:pin,p_like:liked});if(error)throw error;await loadEventSocial();}catch(e){showToast('Could not save your like. Please try again.');}
+  eventJustLiked=liked?id:'';setTimeout(()=>{if(eventJustLiked===id)eventJustLiked='';},1500);try{const {error}=await sb.rpc('set_event_memory_like',{p_memory_id:id,p_member_id:memberId,p_member_pin:pin,p_like:liked});if(error)throw error;await loadEventSocial();}catch(e){showToast('Could not save your like. Please try again.');}
 }
 async function submitMemoryComment(event,id){
   event.preventDefault();const form=event.currentTarget,body=form.elements.comment.value.trim(),memberId=getCurrentMemberId(),pin=getCurrentAuthPin();if(!body||!memberId||!pin){showToast('Sign in and write a comment first.');return;}
@@ -4962,7 +5225,7 @@ function setEventHubView(view){if(['feed','events','albums'].includes(view)){eve
 function safeMeetingLink(value){try{const url=new URL(value);return ['http:','https:'].includes(url.protocol)?url.href:'';}catch(_){return '';}}
 function facebookLiveEmbed(value){try{const u=new URL(value);if(u.protocol!=='https:'||!['facebook.com','www.facebook.com','m.facebook.com','web.facebook.com'].includes(u.hostname.toLowerCase()))return '';return 'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(u.href)+'&show_text=false';}catch(_){return '';}}
 function facebookLivePlayer(value){const src=facebookLiveEmbed(value);return src?'<div class="hub-live"><strong>Watch the broadcast</strong><p>The player will work when this public Facebook video is available.</p><div class="hub-live-frame"><iframe src="'+escHtml(src)+'" title="Facebook video player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><a href="'+escHtml(value)+'" target="_blank" rel="noopener noreferrer">Open on Facebook &#8599;</a></div>':'';}
-let broadcastPoll=null, broadcastCall=null, broadcastListTimer=null;
+let broadcastPoll=null, broadcastCall=null, broadcastListTimer=null, broadcastCreators={};
 async function broadcastRequest(action,extra={}){
   if(!sb||!getCurrentMemberId()||!getCurrentAuthPin())throw new Error('Please sign in to use Club live.');
   const {data,error}=await sb.functions.invoke('live-broadcast',{body:{action,memberId:getCurrentMemberId(),pin:getCurrentAuthPin(),...extra}});
@@ -4972,18 +5235,19 @@ async function broadcastRequest(action,extra={}){
 async function loadBroadcastList(){
   const node=document.getElementById('broadcast-list');if(!node)return;
   try{const result=await broadcastRequest('history');if(!node.isConnected)return;const rows=result.data||[];
-    node.innerHTML=rows.length?rows.map(row=>{const member=(DATA.members||[]).find(m=>m.id===row.creator_id);const id=encodeURIComponent(row.id);return '<div class="broadcast-row"><div><strong>'+escHtml(row.title)+'</strong><small>'+(row.status==='live'?'<span class="broadcast-live-label">&#9679; LIVE</span>':'Ended')+' &middot; '+escHtml(member?member.name:'Club member')+'</small></div><button type="button" class="hub-action" onclick="openBroadcast(decodeURIComponent(\''+id+'\'),'+(row.status==='live')+')">'+(row.status==='live'?'Watch':'Conversation')+'</button></div>';}).join(''):'<p>No broadcasts yet. Be the first to go live.</p>';
+    rows.forEach(row=>{broadcastCreators[row.id]=row.creator_id;});node.innerHTML=rows.length?rows.map(row=>{const member=(DATA.members||[]).find(m=>m.id===row.creator_id);const id=encodeURIComponent(row.id), own=row.creator_id===getCurrentMemberId();return '<div class="broadcast-row"><div><strong>'+escHtml(row.title)+'</strong><small>'+(row.status==='live'?'<span class="broadcast-live-label">&#9679; LIVE</span>':'Ended')+' &middot; '+escHtml(member?member.name:'Club member')+'</small></div><div><button type="button" class="hub-action" onclick="openBroadcast(decodeURIComponent(\''+id+'\'),'+(row.status==='live')+')">'+(row.status==='live'?(own?'Rejoin':'Watch'):'Conversation')+'</button>'+(row.status==='live'&&own?' <button type="button" class="btn btn-sm" onclick="endBroadcast(decodeURIComponent(\''+id+'\'),this)">End live</button>':'')+'</div></div>';}).join(''):'<p>No broadcasts yet. Be the first to go live.</p>';
   }catch(e){if(node.isConnected)node.innerHTML='<p>'+escHtml(e.message)+'</p>';}
   clearTimeout(broadcastListTimer);if(node.isConnected)broadcastListTimer=setTimeout(loadBroadcastList,20000);
 }
 function closeBroadcastResources(){clearInterval(broadcastPoll);broadcastPoll=null;if(broadcastCall){void broadcastCall.destroy();broadcastCall=null;}void loadBroadcastList();}
 function openBroadcastStart(){openModal('<h3>Go live</h3><p class="broadcast-hint">Your broadcast is visible to signed-in members. Allow camera and microphone access when asked. Broadcasts end after 90 minutes.</p><div class="field"><label for="broadcast-title">Broadcast title</label><input id="broadcast-title" maxlength="120" placeholder="What would you like to share?"/></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button type="button" class="btn btn-primary" onclick="startBroadcast(this)">Start broadcast</button></div>');}
-async function startBroadcast(button){const title=(document.getElementById('broadcast-title').value||'').trim();if(!title){showToast('Please enter a title.');return;}button.disabled=true;try{const result=await broadcastRequest('start',{title});await openBroadcast(result.id,true);}catch(e){button.disabled=false;showToast(e.message);}}
+async function startBroadcast(button){const title=(document.getElementById('broadcast-title').value||'').trim();if(!title){showToast('Please enter a title.');return;}button.disabled=true;try{const result=await broadcastRequest('start',{title});broadcastCreators[result.id]=getCurrentMemberId();await openBroadcast(result.id,true);}catch(e){button.disabled=false;showToast(e.message);}}
 function loadDailyScript(){return new Promise((resolve,reject)=>{if(window.DailyIframe){resolve();return;}const script=document.createElement('script');script.src='https://unpkg.com/@daily-co/daily-js';script.onload=resolve;script.onerror=()=>reject(new Error('Could not load the live video player.'));document.head.appendChild(script);});}
 async function openBroadcast(id,live){
   closeBroadcastResources();
   openModal('<h3>'+(live?'Club live':'Broadcast conversation')+'</h3>'+(live?'<div id="broadcast-video" class="broadcast-video"></div><p class="broadcast-hint">The creator can end the broadcast below. Closing this window leaves it running until ended or expired.</p>':'<p class="broadcast-hint">Comments and reactions from this broadcast.</p>')+'<div id="broadcast-conversation" class="broadcast-conversation" aria-live="polite">Loading conversation&hellip;</div>'+(live?'<div class="broadcast-reactions"><button type="button" aria-label="Send heart" onclick="sendBroadcastReaction(\''+id+'\',\'❤️\')">❤️</button><button type="button" aria-label="Send thumbs up" onclick="sendBroadcastReaction(\''+id+'\',\'👍\')">👍</button><button type="button" aria-label="Send applause" onclick="sendBroadcastReaction(\''+id+'\',\'👏\')">👏</button></div><form class="broadcast-compose" onsubmit="sendBroadcastComment(event,\''+id+'\')"><input name="comment" maxlength="500" required placeholder="Write a comment" aria-label="Write a comment"><button class="btn btn-primary" type="submit">Send</button></form>':'')+'<div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Close</button><span id="broadcast-end-control"></span></div>');
   modalCloseCleanup=closeBroadcastResources;
+  if(live&&broadcastCreators[id]===getCurrentMemberId()){const control=document.getElementById('broadcast-end-control');if(control)control.innerHTML='<button type="button" class="btn btn-primary" onclick="endBroadcast(\''+id+'\',this)">End broadcast</button>';}
   await refreshBroadcastConversation(id);
   if(!document.getElementById('broadcast-conversation'))return;
   if(live){try{const result=await broadcastRequest('join',{broadcastId:id});await loadDailyScript();const target=document.getElementById('broadcast-video');if(!target)return;broadcastCall=window.DailyIframe.createFrame(target,{showLeaveButton:false,showFullscreenButton:true,iframeStyle:{width:'100%',height:'100%',border:'0'}});await broadcastCall.join({url:result.url,token:result.token});if(result.host){const control=document.getElementById('broadcast-end-control');if(control)control.innerHTML='<button type="button" class="btn btn-primary" onclick="endBroadcast(\''+id+'\',this)">End broadcast</button>';}}
@@ -4993,64 +5257,382 @@ async function openBroadcast(id,live){
 async function refreshBroadcastConversation(id){const node=document.getElementById('broadcast-conversation');if(!node)return;try{const result=await broadcastRequest('conversation',{broadcastId:id});if(!node.isConnected)return;const rows=(result.data||[]).slice().reverse();node.innerHTML=rows.length?rows.map(row=>{const m=(DATA.members||[]).find(x=>x.id===row.member_id);return '<div class="broadcast-message"><strong>'+escHtml(m?m.name:'Club member')+'</strong> '+escHtml(row.body)+'</div>';}).join(''):'<div class="broadcast-message">No comments or reactions yet.</div>';}catch(e){if(node.isConnected)node.textContent=e.message;}}
 async function sendBroadcastReaction(id,reaction){try{await broadcastRequest('post',{broadcastId:id,kind:'reaction',body:reaction});await refreshBroadcastConversation(id);}catch(e){showToast(e.message);}}
 async function sendBroadcastComment(event,id){event.preventDefault();const form=event.currentTarget, input=form.elements.comment,button=form.querySelector('button'),body=input.value.trim();if(!body)return;button.disabled=true;try{await broadcastRequest('post',{broadcastId:id,kind:'comment',body});input.value='';await refreshBroadcastConversation(id);}catch(e){showToast(e.message);}finally{button.disabled=false;}}
-async function endBroadcast(id,button){button.disabled=true;try{await broadcastRequest('end',{broadcastId:id});closeModal();showToast('Broadcast ended.');}catch(e){button.disabled=false;showToast(e.message);}}
+async function endBroadcast(id,button){button.disabled=true;try{await broadcastRequest('end',{broadcastId:id});closeModal();void loadBroadcastList();showToast('Broadcast ended.');}catch(e){button.disabled=false;showToast(e.message);}}
+/* ---- Events Hub v2: helpers ---- */
+// Club events are scheduled in Otun Ekiti time (WAT, UTC+1, no daylight saving),
+// so countdowns and calendar files stay correct for members abroad too.
+const CLUB_UTC_OFFSET_H=1;
+const HX_I={
+  cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+  calplus:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  video:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>',
+  nav:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg>',
+  close:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  left:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>',
+  right:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.3a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>'
+};
+const EV_TYPE_META={
+  general:{label:'General meeting',group:'meetings',hue:'teal'},
+  committee:{label:'Committee',group:'meetings',hue:'slate'},
+  agm:{label:'AGM',group:'meetings',hue:'gold'},
+  function:{label:'Function',group:'socials',hue:'rose'},
+  social:{label:'Social',group:'socials',hue:'violet'}
+};
+function evTypeMeta(t){return EV_TYPE_META[t]||{label:String(t||'Event').replace(/^./,c=>c.toUpperCase()),group:'meetings',hue:'teal'};}
+function evTimeParts(ev){const m=/^(\d{1,2}):(\d{2})/.exec(ev.time||'');return m?{h:+m[1],m:+m[2]}:null;}
+function evStartDate(ev){
+  const [y,mo,d]=String(ev.date||'').split('-').map(Number);
+  if(!y)return new Date(NaN);
+  const t=evTimeParts(ev)||{h:0,m:0};
+  return new Date(Date.UTC(y,mo-1,d,t.h-CLUB_UTC_OFFSET_H,t.m));
+}
+function evDayDiff(ev){
+  const [y,m,d]=String(ev.date||'').split('-').map(Number);
+  if(!y)return -1;
+  const n=new Date(Date.now()+CLUB_UTC_OFFSET_H*3600000);
+  return Math.round((Date.UTC(y,m-1,d)-Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()))/86400000);
+}
+function evRelativeLabel(ev){
+  const days=evDayDiff(ev);
+  if(days===0)return 'Today';
+  if(days===1)return 'Tomorrow';
+  if(days>1&&days<7)return 'In '+days+' days';
+  if(days>=7&&days<14)return 'Next week';
+  if(days>=14&&days<60)return 'In '+Math.round(days/7)+' weeks';
+  if(days>=60)return 'In '+Math.round(days/30)+' months';
+  return '';
+}
+function evTimeLabel(ev){
+  const t=evTimeParts(ev);if(!t)return ev.time||'';
+  return ((t.h%12)||12)+':'+String(t.m).padStart(2,'0')+(t.h<12?' am':' pm');
+}
+function evMapsUrl(loc){
+  loc=String(loc||'').trim();
+  if(!loc||/^https?:\/\//i.test(loc))return '';
+  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc);
+}
+function evUtcStamp(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
+function evCalDates(ev){
+  if(!evTimeParts(ev)){
+    const ymd=String(ev.date).replace(/-/g,'');
+    const [y,m,d]=String(ev.date).split('-').map(Number);
+    const next=new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10).replace(/-/g,'');
+    return {allDay:true,start:ymd,end:next};
+  }
+  const s=evStartDate(ev),e=new Date(s.getTime()+2*3600000);
+  return {allDay:false,start:evUtcStamp(s),end:evUtcStamp(e)};
+}
+function evDetailsText(ev){return [ev.description,ev.meetingLink?('Join online: '+ev.meetingLink):''].filter(Boolean).join('\n\n');}
+function evGoogleCalUrl(ev){
+  const d=evCalDates(ev);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ev.title)+'&dates='+d.start+'/'+d.end+'&details='+encodeURIComponent(evDetailsText(ev))+'&location='+encodeURIComponent(ev.location||'');
+}
+function openEventCalendar(id){
+  const ev=loadEvents().find(e=>e.id===id);if(!ev)return;
+  const key=encodeURIComponent(ev.id);
+  const when=new Date(ev.date+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(evTimeLabel(ev)?' · '+evTimeLabel(ev):'');
+  openModal('<h3>Add to calendar</h3><p class="broadcast-hint">'+escHtml(ev.title)+' &middot; '+escHtml(when)+'</p>'
+    +'<div class="cal-choices"><a class="cal-choice" href="'+escHtml(evGoogleCalUrl(ev))+'" target="_blank" rel="noopener noreferrer" onclick="closeModal()">'+HX_I.cal+'<span><strong>Google Calendar</strong><small>Opens in a new tab</small></span></a>'
+    +'<button type="button" class="cal-choice" onclick="downloadEventIcs(decodeURIComponent(\''+key+'\'));closeModal()">'+HX_I.calplus+'<span><strong>Apple, Outlook and others</strong><small>Downloads a calendar file with a reminder</small></span></button></div>'
+    +'<div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button></div>');
+}
+function downloadEventIcs(id){
+  const ev=loadEvents().find(e=>e.id===id);if(!ev)return;
+  const d=evCalDates(ev);
+  const esc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Oasis Club//Events Hub//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+    'UID:'+ev.id+'@oasis-club','DTSTAMP:'+evUtcStamp(new Date()),
+    d.allDay?'DTSTART;VALUE=DATE:'+d.start:'DTSTART:'+d.start,
+    d.allDay?'DTEND;VALUE=DATE:'+d.end:'DTEND:'+d.end,
+    'SUMMARY:'+esc(ev.title)];
+  if(ev.location)lines.push('LOCATION:'+esc(ev.location));
+  const details=evDetailsText(ev);if(details)lines.push('DESCRIPTION:'+esc(details));
+  if(safeMeetingLink(ev.meetingLink))lines.push('URL:'+safeMeetingLink(ev.meetingLink));
+  lines.push('BEGIN:VALARM','TRIGGER:'+(d.allDay?'-PT12H':'-PT2H'),'ACTION:DISPLAY','DESCRIPTION:'+esc(ev.title),'END:VALARM','END:VEVENT','END:VCALENDAR');
+  const blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=(ev.title||'event').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.ics';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+/* ---- RSVPs ---- */
+let eventRsvps=[], eventRsvpStatus='idle', eventRsvpLoadedAt=0;
+async function loadEventRsvps(){
+  eventRsvpLoadedAt=Date.now();
+  if(!sb){eventRsvpStatus='error';return;}
+  eventRsvpStatus='loading';
+  try{const {data,error}=await sb.from('event_rsvps').select('event_id,member_id,status');if(error)throw error;eventRsvps=data||[];eventRsvpStatus='ready';}
+  catch(_){eventRsvpStatus='error';}
+  if(currentPage==='events')render();
+}
+function evMemberById(id){return (DATA.members||[]).find(m=>m.id===id)||null;}
+function evAvatarHtml(member,cls){
+  const name=member&&member.name?member.name:'Club member';
+  return member&&member.photo
+    ?'<img class="'+cls+'" src="'+escHtml(member.photo)+'" alt="'+escHtml(name)+'" title="'+escHtml(name)+'" loading="lazy">'
+    :'<span class="'+cls+'" title="'+escHtml(name)+'">'+escHtml(initials(name))+'</span>';
+}
+function evFirstName(name){return String(name||'').trim().split(/\s+/)[0]||'A member';}
+function evRsvpHtml(ev,past){
+  if(eventRsvpStatus!=='ready')return (!past&&eventRsvpStatus==='loading')?'<div class="rsvp rsvp--loading" aria-hidden="true"></div>':'';
+  const list=eventRsvps.filter(r=>r.event_id===ev.id);
+  const me=getCurrentMemberId();
+  const going=list.filter(r=>r.status==='going').sort((a,b)=>(b.member_id===me)-(a.member_id===me));
+  const maybe=list.filter(r=>r.status==='maybe');
+  const mine=(list.find(r=>r.member_id===me)||{}).status||'';
+  const faces=going.slice(0,5).map(r=>evAvatarHtml(evMemberById(r.member_id),'rsvp-face')).join('')+(going.length>5?'<span class="rsvp-face rsvp-more">+'+(going.length-5)+'</span>':'');
+  if(past){
+    if(!going.length)return '';
+    return '<div class="rsvp rsvp--past"><div class="rsvp-faces">'+faces+'</div><span class="rsvp-line">'+going.length+' member'+(going.length===1?'':'s')+' said they were going</span></div>';
+  }
+  let line;
+  if(!going.length)line=mine==='maybe'?'You might come. Who else is in?':'Be the first to say you\u2019re going';
+  else{
+    const names=going.map(r=>r.member_id===me?'You':evFirstName((evMemberById(r.member_id)||{}).name));
+    const verb=n=>n===1&&names[0]!=='You'?' is going':' are going';
+    if(names.length===1)line=names[0]+verb(1);
+    else if(names.length===2)line=names[0]+' and '+names[1]+' are going';
+    else line=names[0]+', '+names[1]+' and '+(names.length-2)+' other'+(names.length===3?'':'s')+' are going';
+  }
+  if(maybe.length)line+=' \u00b7 '+maybe.length+' maybe';
+  const key=encodeURIComponent(ev.id);
+  return '<div class="rsvp"><div class="rsvp-who">'+(going.length?'<div class="rsvp-faces">'+faces+'</div>':'')+'<span class="rsvp-line">'+escHtml(line)+'</span></div>'
+    +'<div class="rsvp-btns" role="group" aria-label="Your RSVP">'
+    +'<button type="button" class="rsvp-btn rsvp-go" aria-pressed="'+(mine==='going')+'" onclick="setEventRsvp(decodeURIComponent(\''+key+'\'),\'going\',this)">'+(mine==='going'?HX_I.check+'Going':'I&rsquo;m going')+'</button>'
+    +'<button type="button" class="rsvp-btn rsvp-maybe" aria-pressed="'+(mine==='maybe')+'" onclick="setEventRsvp(decodeURIComponent(\''+key+'\'),\'maybe\',this)">Maybe</button>'
+    +'</div></div>';
+}
+async function setEventRsvp(id,status,btn){
+  const me=getCurrentMemberId(),pin=getCurrentAuthPin();
+  if(!me||!pin){showToast('Sign in with your member PIN to RSVP.');return;}
+  const prev=eventRsvps.slice();
+  const cur=(eventRsvps.find(r=>r.event_id===id&&r.member_id===me)||{}).status||'';
+  const next=cur===status?null:status;
+  eventRsvps=eventRsvps.filter(r=>!(r.event_id===id&&r.member_id===me));
+  if(next)eventRsvps.push({event_id:id,member_id:me,status:next});
+  const rect=btn?btn.getBoundingClientRect():null;
+  render();
+  if(next==='going'&&rect)evConfetti(rect);
+  try{
+    const {error}=await sb.rpc('set_event_rsvp',{p_event_id:id,p_member_id:me,p_member_pin:pin,p_status:next});
+    if(error)throw error;
+    showToast(next==='going'?'You\u2019re going! See you there.':next==='maybe'?'Marked as maybe.':'RSVP removed.');
+  }catch(_){
+    eventRsvps=prev;if(currentPage==='events')render();
+    showToast('Could not save your RSVP. Please try again.');
+  }
+}
+function evPrefersReducedMotion(){return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}
+function evConfetti(rect){
+  if(evPrefersReducedMotion())return;
+  const colors=['#f0d48d','#2fae84','#ffffff','#e07a5f','#c69b42','#7a5bb5'];
+  const host=document.createElement('div');host.className='evx-confetti';host.setAttribute('aria-hidden','true');
+  host.style.left=(rect.left+rect.width/2)+'px';host.style.top=(rect.top+rect.height/2)+'px';
+  for(let i=0;i<24;i++){
+    const s=document.createElement('i'),a=Math.random()*Math.PI*2,d=45+Math.random()*75;
+    s.style.setProperty('--x',(Math.cos(a)*d).toFixed(1)+'px');
+    s.style.setProperty('--y',(Math.sin(a)*d-45).toFixed(1)+'px');
+    s.style.setProperty('--r',Math.round(Math.random()*720-360)+'deg');
+    s.style.background=colors[i%colors.length];s.style.animationDelay=Math.round(Math.random()*70)+'ms';
+    host.appendChild(s);
+  }
+  document.body.appendChild(host);setTimeout(()=>host.remove(),1200);
+}
+
+/* ---- Countdown ---- */
+let evCountdownTimer=null;
+function evCountdownParts(ms){const s=Math.max(0,Math.floor(ms/1000));return {d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
+function evCountdownNowHtml(allDay){return '<span class="hx-live-dot"></span>'+(allDay?'Happening today':'Happening now');}
+function evCountdownHtml(ev){
+  const t=evStartDate(ev).getTime(),ms=t-Date.now(),allDay=!evTimeParts(ev);
+  if(ms<=0)return '<div class="hx-count is-now">'+(ms<-6*3600000&&!allDay?'<span class="hx-live-dot"></span>Earlier today':evCountdownNowHtml(allDay))+'</div>';
+  const p=evCountdownParts(ms),pad=n=>String(n).padStart(2,'0');
+  const unit=(k,v,l)=>'<div class="hx-unit"><b data-u="'+k+'">'+v+'</b><small>'+l+'</small></div>';
+  return '<div class="hx-count" role="timer" aria-label="Time until the event starts" data-countdown="'+t+'"'+(allDay?' data-allday':'')+'>'
+    +unit('d',p.d,p.d===1?'Day':'Days')+unit('h',pad(p.h),'Hours')+unit('m',pad(p.m),'Mins')+unit('s',pad(p.s),'Secs')+'</div>';
+}
+function tickEventCountdowns(){
+  const nodes=document.querySelectorAll('[data-countdown]');
+  if(!nodes.length){clearInterval(evCountdownTimer);evCountdownTimer=null;return;}
+  nodes.forEach(n=>{
+    const ms=Number(n.getAttribute('data-countdown'))-Date.now();
+    if(ms<=0){n.removeAttribute('data-countdown');n.classList.add('is-now');n.innerHTML=evCountdownNowHtml(n.hasAttribute('data-allday'));return;}
+    const p=evCountdownParts(ms),vals={d:String(p.d),h:String(p.h).padStart(2,'0'),m:String(p.m).padStart(2,'0'),s:String(p.s).padStart(2,'0')};
+    n.querySelectorAll('[data-u]').forEach(b=>{
+      const v=vals[b.getAttribute('data-u')];
+      if(b.textContent!==v){b.textContent=v;b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick');}
+    });
+  });
+}
+function startEventCountdowns(){
+  if(!document.querySelector('[data-countdown]'))return;
+  if(!evCountdownTimer)evCountdownTimer=setInterval(tickEventCountdowns,1000);
+}
+
+/* ---- Hub sections ---- */
+function evActionsHtml(ev,past){
+  const key=encodeURIComponent(ev.id),link=safeMeetingLink(ev.meetingLink),maps=evMapsUrl(ev.location);
+  let h='';
+  if(link&&!past){
+    const label=facebookLiveEmbed(link)?'Watch on Facebook':(/^(www\.)?meet\.google\.com$/i.test(new URL(link).hostname)?'Join Google Meet':'Join meeting');
+    h+='<a class="evx-btn evx-btn--primary" href="'+escHtml(link)+'" target="_blank" rel="noopener noreferrer">'+HX_I.video+label+'</a>';
+  }
+  if(!past)h+='<button type="button" class="evx-btn" onclick="openEventCalendar(decodeURIComponent(\''+key+'\'))">'+HX_I.calplus+'Add to calendar</button>';
+  if(maps&&!past)h+='<a class="evx-btn" href="'+escHtml(maps)+'" target="_blank" rel="noopener noreferrer">'+HX_I.nav+'Directions</a>';
+  h+='<button type="button" class="evx-btn evx-btn--wa" onclick="shareEvent(decodeURIComponent(\''+key+'\'))">'+WA_SVG+'Share</button>';
+  if(isOfficerSessionNow())h+='<button type="button" class="evx-btn evx-btn--icon" onclick="deleteEvent(decodeURIComponent(\''+key+'\'))" aria-label="Delete event" title="Delete event">'+HX_I.trash+'</button>';
+  return h;
+}
+function evHeroHtml(ev,moreCount,bgMem){
+  const meta=evTypeMeta(ev.type),rel=evRelativeLabel(ev),timeLbl=evTimeLabel(ev),link=safeMeetingLink(ev.meetingLink);
+  const dateLong=new Date(ev.date+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  return '<section class="hx" aria-labelledby="hx-title">'
+    +(bgMem?'<img class="hx-photo" alt="" data-event-memory-media data-media-url="'+escHtml(bgMem.mediaUrl)+'" data-media-type="image">':'')
+    +'<div class="hx-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="hx-rings" aria-hidden="true"></div>'
+    +'<div class="hx-inner">'
+    +'<div class="hx-eyebrow"><span class="hx-dot" aria-hidden="true"></span>Coming up next'+(rel?' &middot; '+escHtml(rel):'')+'<span class="hx-type">'+escHtml(meta.label)+'</span></div>'
+    +'<h2 id="hx-title" class="hx-title">'+escHtml(ev.title)+'</h2>'
+    +'<ul class="hx-chips"><li>'+HX_I.cal+escHtml(dateLong)+'</li>'+(timeLbl?'<li>'+HX_I.clock+escHtml(timeLbl)+'</li>':'')+(ev.location?'<li>'+HX_I.pin+escHtml(ev.location)+'</li>':'')+(link?'<li>'+HX_I.video+'Online</li>':'')+'</ul>'
+    +evCountdownHtml(ev)
+    +(ev.description?'<p class="hx-desc">'+escHtml(ev.description)+'</p>':'')
+    +evRsvpHtml(ev,false)
+    +'<div class="hx-actions">'+evActionsHtml(ev,false)+'</div>'
+    +(moreCount>0?'<button type="button" class="hx-more" onclick="setEventHubView(\'events\')">+'+moreCount+' more coming up &middot; See all &rarr;</button>':'')
+    +'</div></section>';
+}
+function evMomentsHtml(albums,isOfc){
+  const withCover=albums.map(a=>({a,cover:a.items.find(m=>m.mediaType==='image')})).filter(x=>x.a.items.length).slice(0,14);
+  if(!withCover.length&&!isOfc)return '';
+  const items=withCover.map(({a,cover})=>{
+    const label=a.event?a.event.title:'Club memories';
+    return '<button type="button" class="mo-item" onclick="openAlbumViewer(decodeURIComponent(\''+encodeURIComponent(a.key)+'\'))" aria-label="View '+escHtml(label)+' memories">'
+      +'<span class="mo-ring">'+(cover?'<img alt="" loading="lazy" data-event-memory-media data-media-url="'+escHtml(cover.mediaUrl)+'" data-media-type="image">':'<span class="mo-play">'+HX_I.play+'</span>')+'</span>'
+      +'<small>'+escHtml(label)+'</small></button>';
+  }).join('');
+  return '<section class="mo" aria-label="Club moments"><div class="mo-head"><h2>Moments</h2>'+(withCover.length?'<button type="button" onclick="setEventHubView(\'albums\')">All albums &rarr;</button>':'')+'</div>'
+    +'<div class="mo-row">'+(isOfc?'<button type="button" class="mo-item mo-add" onclick="openAddEventMemory()"><span class="mo-ring"><span>+</span></span><small>Add</small></button>':'')+items+'</div></section>';
+}
+function evThrowbackHtml(media,evts){
+  const now=new Date(),y=now.getFullYear(),today=new Date(y,now.getMonth(),now.getDate());
+  const picks=media.filter(m=>m.mediaType==='image').map(m=>{
+    const ds=m.eventDate||String(m.createdAt||'').slice(0,10);
+    if(!/^\d{4}-\d{2}-\d{2}/.test(ds))return null;
+    const yr=+ds.slice(0,4);if(yr>=y)return null;
+    const diff=Math.abs(Math.round((new Date(y,+ds.slice(5,7)-1,+ds.slice(8,10))-today)/86400000));
+    return diff<=3?{m,yr,diff}:null;
+  }).filter(Boolean).sort((a,b)=>a.diff-b.diff||b.yr-a.yr);
+  if(!picks.length)return '';
+  const {m,yr}=picks[0],yrs=y-yr,ev=evts.find(e=>e.id===m.eventId);
+  return '<button type="button" class="hx-throw" onclick="openEventMemory(decodeURIComponent(\''+encodeURIComponent(m.id)+'\'))">'
+    +'<img alt="" loading="lazy" data-event-memory-media data-media-url="'+escHtml(m.mediaUrl)+'" data-media-type="image">'
+    +'<span class="hx-throw-copy"><small>On this day &middot; '+yrs+' year'+(yrs===1?'':'s')+' ago</small><strong>'+escHtml(ev?ev.title:(m.title||'A club memory'))+'</strong><span>Relive the moment &rarr;</span></span></button>';
+}
+function evDateTileHtml(ev,cls){
+  const d=new Date(ev.date+'T00:00:00'),hue=evTypeMeta(ev.type).hue;
+  return '<div class="'+cls+' hue-'+hue+'" aria-hidden="true"><span class="evx-dow">'+d.toLocaleDateString('en-GB',{weekday:'short'})+'</span><span class="evx-day">'+d.getDate()+'</span><span class="evx-mon">'+d.toLocaleDateString('en-GB',{month:'short'})+'</span></div>';
+}
+function evAgendaHtml(upcoming){
+  if(!upcoming.length)return '<div class="hub-card hub-side-card"><h3>Upcoming</h3><p>No upcoming events scheduled yet.</p><button type="button" class="hub-action" onclick="setEventHubView(\'events\')">Past events</button></div>';
+  return '<div class="hub-card hub-side-card"><h3>Upcoming</h3><ul class="ag-list">'+upcoming.slice(0,4).map(ev=>'<li><button type="button" class="ag-item" onclick="setEventHubView(\'events\')">'+evDateTileHtml(ev,'ag-tile')+'<span class="ag-copy"><strong>'+escHtml(ev.title)+'</strong><small>'+escHtml([evRelativeLabel(ev),evTimeLabel(ev)].filter(Boolean).join(' \u00b7 '))+'</small></span></button></li>').join('')+'</ul>'
+    +'<button type="button" class="hub-action" onclick="setEventHubView(\'events\')">All events</button></div>';
+}
+function evCardV2(ev,past,albumMap,i){
+  const meta=evTypeMeta(ev.type),rel=past?'':evRelativeLabel(ev),timeLbl=evTimeLabel(ev),link=safeMeetingLink(ev.meetingLink);
+  const items=albumMap.get(ev.id)||[];
+  const imgs=items.filter(m=>m.mediaType==='image').slice(0,4);
+  const thumbs=items.length?'<button type="button" class="evx-thumbs" onclick="openAlbumViewer(decodeURIComponent(\''+encodeURIComponent(ev.id)+'\'))" aria-label="View '+items.length+' memories from this event">'
+    +imgs.map(m=>'<img alt="" loading="lazy" data-event-memory-media data-media-url="'+escHtml(m.mediaUrl)+'" data-media-type="image">').join('')
+    +'<span class="more">'+(items.length>imgs.length?'+'+(items.length-imgs.length):HX_I.right)+'</span></button>':'';
+  return '<article class="evx hue-'+meta.hue+(past?' evx--past':'')+'" style="animation-delay:'+Math.min(i*50,400)+'ms">'
+    +evDateTileHtml(ev,'evx-date')
+    +'<div class="evx-body">'
+    +'<div class="evx-tags"><span class="evx-type">'+escHtml(meta.label)+'</span>'+(rel?'<span class="evx-rel'+(rel==='Today'?' is-today':'')+'">'+escHtml(rel)+'</span>':'')+'</div>'
+    +'<h3 class="evx-title">'+escHtml(ev.title)+'</h3>'
+    +'<ul class="evx-meta">'+(timeLbl?'<li>'+HX_I.clock+escHtml(timeLbl)+'</li>':'')+(ev.location?'<li>'+HX_I.pin+escHtml(ev.location)+'</li>':'')+(link?'<li>'+HX_I.video+'Online</li>':'')+'</ul>'
+    +(ev.description?'<p class="evx-desc">'+escHtml(ev.description)+'</p>':'')
+    +(past?'':facebookLivePlayer(link))
+    +evRsvpHtml(ev,past)
+    +thumbs
+    +'<div class="evx-actions">'+evActionsHtml(ev,past)+'</div>'
+    +'</div></article>';
+}
+function evMonthGroupsHtml(list,past,albumMap){
+  let html='',lastKey='',i=0;
+  list.forEach(ev=>{
+    const key=String(ev.date).slice(0,7);
+    if(key!==lastKey){lastKey=key;const [y,m]=key.split('-').map(Number);html+='<h3 class="evx-month">'+new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</h3>';}
+    html+=evCardV2(ev,past,albumMap,i++);
+  });
+  return html;
+}
+let eventHubFilter='all';
+function setEventHubFilter(f){eventHubFilter=f;render();}
+function evAlbumMosaicHtml(album){
+  const imgs=album.items.filter(m=>m.mediaType==='image').slice(0,3);
+  const videos=album.items.filter(m=>m.mediaType==='video').length,photos=album.items.length-videos;
+  const date=album.event&&album.event.date?new Date(album.event.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+  const counts=[photos?photos+' photo'+(photos===1?'':'s'):'',videos?videos+' video'+(videos===1?'':'s'):''].filter(Boolean).join(' \u00b7 ');
+  return '<span class="alx-mosaic n'+imgs.length+'">'+(imgs.length?imgs.map(m=>'<img alt="" loading="lazy" data-event-memory-media data-media-url="'+escHtml(m.mediaUrl)+'" data-media-type="image">').join(''):'<span class="alx-empty">'+HX_I.play+'</span>')
+    +'<span class="alx-count">'+album.items.length+'</span></span>'
+    +'<span class="alx-label"><strong>'+escHtml(album.event?album.event.title:'Club memories')+'</strong><small>'+escHtml([date,counts].filter(Boolean).join(' \u00b7 '))+'</small></span>';
+}
+
 function pageEvents(){
   markSeen('events');
   if(eventSocialStatus==='idle')setTimeout(()=>{if(eventSocialStatus==='idle')void loadEventSocial();},0);
+  if(eventRsvpStatus!=='loading'&&Date.now()-eventRsvpLoadedAt>60000)setTimeout(()=>{if(eventRsvpStatus!=='loading')void loadEventRsvps();},0);
   const evts=loadEvents();
   const memories=loadEventMemories();
-  const albums=buildEventAlbums(memories.filter(m=>m.mediaType!=='text'),evts);
+  const media=memories.filter(m=>m.mediaType!=='text'&&m.mediaUrl);
+  const albums=buildEventAlbums(media,evts);
+  const albumMap=new Map(albums.map(a=>[a.key,a.items]));
   const isOfc=isOfficerSessionNow();
-  const now=new Date(); now.setHours(0,0,0,0);
-  const upcoming=evts.filter(e=>new Date(e.date+'T00:00:00')>=now).sort((a,b)=>a.date.localeCompare(b.date));
-  const past=evts.filter(e=>new Date(e.date+'T00:00:00')<now).sort((a,b)=>b.date.localeCompare(a.date));
-  const typeBadge={general:'badge-active',agm:'badge-due',social:'badge-inactive',committee:'badge-overdue',function:'badge-due'};
-  function evCard(ev){
-    const dd=new Date(ev.date+'T00:00:00');
-    const meetingLink=safeMeetingLink(ev.meetingLink);
-    const livePlayer=facebookLivePlayer(meetingLink);
-    return '<div class="ev-card">'
-      +'<div class="ev-card-date"><div class="ev-day">'+dd.toLocaleDateString('en-GB',{day:'2-digit'})+'</div>'
-      +'<div class="ev-mon">'+dd.toLocaleDateString('en-GB',{month:'short'})+'</div>'
-      +'<div class="ev-yr">'+dd.getFullYear()+'</div></div>'
-      +'<div class="ev-card-body">'
-      +'<div class="ev-type-row"><span class="badge '+(typeBadge[ev.type]||'badge-active')+'">'+escHtml(ev.type.charAt(0).toUpperCase()+ev.type.slice(1))+'</span>'
-      +(ev.time?'<span class="ev-time">'+escHtml(ev.time)+'</span>':'')+'</div>'
-      +'<div class="ev-title">'+escHtml(ev.title)+'</div>'
-      +(ev.location?'<div class="ev-meta">&#128205; '+escHtml(ev.location)+'</div>':'')
-      +(ev.description?'<div class="ev-desc">'+escHtml(ev.description)+'</div>':'')
-      +(livePlayer|| (meetingLink?'<a href="'+escHtml(meetingLink)+'" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;text-decoration:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>'+(/^(www\.)?meet\.google\.com$/i.test(new URL(meetingLink).hostname)?'Join Google Meet':'Join meeting')+' &#8599;</a>':''))
-      +'</div>'
-      +'<div class="ev-actions" style="gap:6px;">'
-      +'<button type="button" class="wa-btn" onclick="shareEvent(\''+ev.id+'\')">'+WA_SVG+' Share on WhatsApp</button>'
-      +(isOfc?'<button type="button" class="icon-btn" style="margin-left:4px;" onclick="deleteEvent(\''+ev.id+'\')" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>':'')
-      +'</div>'
-      +'</div>';
-  }
-  const logo='icons/icon-192.png';
-  let html='<div class="hub"><header class="hub-top"><img class="hub-logo" src="'+logo+'" alt=""><div class="hub-brand">OASIS Events Hub<small>Oasis Club of Otun Ekiti</small></div></header>'
-    +'<nav class="hub-nav" aria-label="Events hub"><button type="button" '+(eventHubView==='feed'?'aria-current="page"':'')+' onclick="setEventHubView(\'feed\')">Feed</button><button type="button" '+(eventHubView==='events'?'aria-current="page"':'')+' onclick="setEventHubView(\'events\')">Events</button><button type="button" '+(eventHubView==='albums'?'aria-current="page"':'')+' onclick="setEventHubView(\'albums\')">Albums</button></nav>';
+  const upcoming=evts.filter(e=>evDayDiff(e)>=0).sort((a,b)=>evStartDate(a)-evStartDate(b));
+  const past=evts.filter(e=>evDayDiff(e)<0).sort((a,b)=>evStartDate(b)-evStartDate(a));
+  const tab=(v,label,count)=>'<button type="button" '+(eventHubView===v?'aria-current="page"':'')+' onclick="setEventHubView(\''+v+'\')">'+label+(count?'<span class="hub-nav-count">'+count+'</span>':'')+'</button>';
+  let html='<div class="hub"><header class="hub-top"><img class="hub-logo" src="icons/icon-192.png" alt=""><div class="hub-brand">OASIS Events Hub<small>Oasis Club of Otun Ekiti</small></div></header>'
+    +'<nav class="hub-nav" aria-label="Events hub">'+tab('feed','Feed')+tab('events','Events',upcoming.length)+tab('albums','Albums')+'</nav>';
   if(eventHubView==='feed'){
     const feed=memories.slice().sort((a,b)=>new Date(b.createdAt||b.eventDate||0)-new Date(a.createdAt||a.eventDate||0));
     const featured=feed.find(m=>m.mediaType==='image'&&m.mediaUrl);
+    const me=evMemberById(getCurrentMemberId());
     html+='<div class="hub-columns"><div class="hub-feed">';
-    if(upcoming.length){const next=upcoming[0], date=new Date(next.date+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}), meetingLink=safeMeetingLink(next.meetingLink);html+='<section class="hub-next"><small>Coming up next</small><h2>'+escHtml(next.title)+'</h2><p>'+escHtml(date)+(next.time?' &middot; '+escHtml(next.time):'')+(next.location?' &middot; '+escHtml(next.location):'')+'</p><button type="button" onclick="setEventHubView(\'events\')">View events &rarr;</button>'+(meetingLink&&!facebookLiveEmbed(meetingLink)?' <a class="hub-next-join" href="'+escHtml(meetingLink)+'" target="_blank" rel="noopener noreferrer">'+(/^(www\.)?meet\.google\.com$/i.test(new URL(meetingLink).hostname)?'Join Google Meet':'Join meeting')+' &#8599;</a>':'')+'</section>';}
+    if(upcoming.length)html+=evHeroHtml(upcoming[0],upcoming.length-1,featured);
     else if(featured){const featureEvent=evts.find(e=>e.id===featured.eventId);html+='<button type="button" class="hub-feature" onclick="openEventMemory(decodeURIComponent(\''+encodeURIComponent(featured.id)+'\'))"><img alt="" data-event-memory-media data-media-url="'+escHtml(featured.mediaUrl)+'" data-media-type="image"><span class="hub-feature-copy"><small>A moment to remember</small><strong>'+escHtml(featureEvent?featureEvent.title:(featured.title||'Club memories'))+'</strong><span>Explore this memory &rarr;</span></span></button>';}
-    else html+='<section class="hub-next"><small>Together as a club</small><h2>Every gathering tells a story.</h2><p>Stay connected and share the moments that bring us together.</p><button type="button" onclick="setEventHubView(\'events\')">Explore events &rarr;</button></section>';
+    else html+='<section class="hx hx--calm"><div class="hx-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="hx-rings" aria-hidden="true"></div><div class="hx-inner"><div class="hx-eyebrow">Together as a club</div><h2 class="hx-title">Every gathering tells a story.</h2><p class="hx-desc">Stay connected and share the moments that bring us together.</p><div class="hx-actions"><button type="button" class="evx-btn evx-btn--primary" onclick="setEventHubView(\'events\')">Explore events &rarr;</button></div></div></section>';
+    html+=evMomentsHtml(albums,isOfc);
+    html+=evThrowbackHtml(media,evts);
     html+='<section class="hub-card broadcast-hub"><div class="broadcast-hub-head"><h2>Club live</h2><button type="button" class="hub-action" onclick="openBroadcastStart()">Go live</button></div><p>Watch and share moments with signed-in members.</p><div id="broadcast-list">Loading broadcasts&hellip;</div></section>';
-    html+='<div class="hub-card hub-share"><h3>Share with the club</h3><div class="hub-share-row"><span class="hub-avatar">O</span><button type="button" class="hub-share-prompt" onclick="openMemberFeedPost()">What would you like to share?</button></div>'+(isOfc?'<div class="hub-share-extra"><button type="button" onclick="openAddEventMemory()">+ Photo or video</button><button type="button" onclick="openEventCreation()">+ Create event</button></div>':'')+'</div>';
+    html+='<div class="hub-card hub-share"><h3>Share with the club</h3><div class="hub-share-row">'+(me?evAvatarHtml(me,'hub-avatar'):'<span class="hub-avatar">O</span>')+'<button type="button" class="hub-share-prompt" onclick="openMemberFeedPost()">What would you like to share?</button></div>'+(isOfc?'<div class="hub-share-extra"><button type="button" onclick="openAddEventMemory()">+ Photo or video</button><button type="button" onclick="openEventCreation()">+ Create event</button></div>':'')+'</div>';
     html+='<h2 class="hub-section-title">Latest from the club</h2>';
     html+=feed.length?feed.map((m,i)=>eventMemoryCardHtml(m,i)).join(''):'<div class="hub-card hub-empty">No memories yet. Photos and videos shared by the club will appear here.</div>';
-    html+='</div><aside class="hub-side"><div class="hub-card hub-side-card"><h3>Upcoming events</h3>'+(upcoming.length?'<p>'+escHtml(upcoming[0].title)+' &middot; '+escHtml(upcoming[0].date)+'</p>':'<p>No upcoming events scheduled.</p>')+'<button type="button" class="hub-action" onclick="setEventHubView(\'events\')">View events</button></div><div class="hub-card hub-side-card"><h3>Club albums</h3><p>'+albums.length+' album'+(albums.length===1?'':'s')+' &middot; '+memories.length+' photos and videos</p><button type="button" class="hub-action" onclick="setEventHubView(\'albums\')">View albums</button></div></aside></div>';
+    const cover=albums.map(a=>a.items.find(m=>m.mediaType==='image')).filter(Boolean).slice(0,4);
+    html+='</div><aside class="hub-side">'+evAgendaHtml(upcoming)
+      +'<div class="hub-card hub-side-card"><h3>Club albums</h3>'+(cover.length?'<button type="button" class="ag-mosaic n'+cover.length+'" onclick="setEventHubView(\'albums\')" aria-label="Open albums">'+cover.map(m=>'<img alt="" loading="lazy" data-event-memory-media data-media-url="'+escHtml(m.mediaUrl)+'" data-media-type="image">').join('')+'</button>':'')
+      +'<p>'+albums.length+' album'+(albums.length===1?'':'s')+' &middot; '+media.length+' photo'+(media.length===1?'':'s')+' and video'+(media.length===1?'':'s')+'</p><button type="button" class="hub-action" onclick="setEventHubView(\'albums\')">View albums</button></div></aside></div>';
   }else if(eventHubView==='events'){
-    html+='<div class="hub-columns"><div class="hub-events"><div class="section-head"><div><h2>Events</h2><div class="sub">Upcoming and past club gatherings</div></div>'+'<button type="button" class="btn btn-primary" onclick="openEventCreation()">+ Create event</button>'+'</div><h3 class="hub-section-title">Upcoming</h3>';
-    html+=upcoming.length?upcoming.map(evCard).join(''):'<div class="hub-card hub-empty">No upcoming events scheduled.</div>';
-    html+='<h3 class="hub-section-title">Past events</h3>'+(past.length?past.map(evCard).join(''):'<div class="hub-card hub-empty">No past events yet.</div>')+'</div></div>';
+    const groupOf=e=>evTypeMeta(e.type).group;
+    const filt=list=>eventHubFilter==='all'?list:list.filter(e=>groupOf(e)===eventHubFilter);
+    const chip=(f,label)=>{return '<button type="button" class="evx-chip" aria-pressed="'+(eventHubFilter===f)+'" onclick="setEventHubFilter(\''+f+'\')">'+label+'<span>'+(f==='all'?evts.length:evts.filter(e=>groupOf(e)===f).length)+'</span></button>';};
+    const up=filt(upcoming),pa=filt(past);
+    html+='<div class="hub-columns"><div class="hub-events"><div class="section-head"><div><h2>Events</h2><div class="sub">Upcoming and past club gatherings</div></div>'+(isOfc?'<button type="button" class="btn btn-primary" onclick="openEventCreation()">+ Create event</button>':'')+'</div>'
+      +'<div class="evx-chips" role="group" aria-label="Filter events">'+chip('all','All')+chip('meetings','Meetings')+chip('socials','Functions &amp; socials')+'</div>';
+    html+='<h2 class="hub-section-title">Upcoming</h2>'+(up.length?evMonthGroupsHtml(up,false,albumMap):'<div class="hub-card hub-empty">No upcoming events'+(eventHubFilter==='all'?'':' of this kind')+' yet. Check back soon.</div>');
+    html+='<h2 class="hub-section-title">Past events</h2>'+(pa.length?evMonthGroupsHtml(pa,true,albumMap):'<div class="hub-card hub-empty">No past events yet.</div>')+'</div></div>';
   }else{
-    html+='<div class="hub-columns"><div class="hub-albums"><div class="section-head"><div><h2>Albums</h2><div class="sub">Photos and videos from club gatherings</div></div>'+(isOfc?'<button type="button" class="btn btn-primary" onclick="openAddEventMemory()">+ Add memory</button>':'')+'</div>'+(albums.length?'<div class="hub-album-list">'+albums.map((album,i)=>{const cover=album.items.find(m=>m.mediaType==='image'&&m.mediaUrl);const date=album.event&&album.event.date?new Date(album.event.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';return '<details><summary><div class="hub-album-cover">'+(cover?'<img alt="" loading="lazy" data-event-memory-media data-media-url="'+escHtml(cover.mediaUrl)+'" data-media-type="image">':'&#9654;')+'</div><div class="hub-album-label"><strong>'+escHtml(album.meta.title)+'</strong><small>'+(date?escHtml(date)+' &middot; ':'')+album.items.length+' photo'+(album.items.length===1?'':'s')+' and video'+(album.items.length===1?'':'s')+' &middot; Open album</small></div></summary>'+eventAlbumCardHtml(album,i)+'</details>';}).join('')+'</div>':'<div class="hub-card hub-empty">No albums yet.</div>')+'</div></div>';
+    const videos=media.filter(m=>m.mediaType==='video').length;
+    html+='<div class="hub-columns hub-columns--wide"><div class="hub-albums"><div class="section-head"><div><h2>Albums</h2><div class="sub">'+albums.length+' album'+(albums.length===1?'':'s')+' &middot; '+(media.length-videos)+' photo'+(media.length-videos===1?'':'s')+(videos?' &middot; '+videos+' video'+(videos===1?'':'s'):'')+'</div></div>'+(isOfc?'<button type="button" class="btn btn-primary" onclick="openAddEventMemory()">+ Add memory</button>':'')+'</div>'
+      +(albums.length?'<div class="alx-grid">'+albums.map((a,i)=>'<button type="button" class="alx" style="animation-delay:'+Math.min(i*50,400)+'ms" onclick="openAlbumViewer(decodeURIComponent(\''+encodeURIComponent(a.key)+'\'))">'+evAlbumMosaicHtml(a)+'</button>').join('')+'</div>':'<div class="hub-card hub-empty">No albums yet. Photos and videos from club gatherings will appear here.</div>')
+      +'</div></div>';
   }
   html+='</div>';
-  setTimeout(()=>{void hydrateEventMemoryMedia();void warmEventMemoryCache();if(eventHubView==='feed')void loadBroadcastList();},0);
+  setTimeout(()=>{void hydrateEventMemoryMedia();void warmEventMemoryCache();startEventCountdowns();if(eventHubView==='feed')void loadBroadcastList();},0);
   return html;
 }
 
@@ -5195,21 +5777,147 @@ async function submitAddEventMemory(){
   }
 }
 
+/* ---- Memory viewer: full-screen, swipe/arrow navigation, double-tap to like ---- */
+let mvState=null, mvLastTap={id:'',t:0}, mvTapTimer=null;
+function evFeedMediaIds(){
+  return loadEventMemories().filter(m=>m.mediaType!=='text'&&m.mediaUrl)
+    .sort((a,b)=>new Date(b.createdAt||b.eventDate||0)-new Date(a.createdAt||a.eventDate||0)).map(m=>m.id);
+}
 async function openEventMemory(id){
-  const mem=loadEventMemories().find(m=>m.id===id);
-  if(!mem)return;
-  const title=escHtml(mem.title||'Event memory');
-  const caption=escHtml(mem.caption||'');
-  const dateText=mem.eventDate?new Date(mem.eventDate+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
-  const mediaSrc=await getCachedEventMediaObjectUrl(mem.mediaUrl)||mem.mediaUrl;
-  const media=mem.mediaType==='video'
-    ?'<video controls playsinline style="width:100%;max-height:70vh;border-radius:14px;background:#000;" src="'+escHtml(mediaSrc)+'"></video>'
-    :'<img src="'+escHtml(mediaSrc)+'" alt="'+title+'" style="width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:#111;display:block;"/>';
-  openModal('<h3>'+title+'</h3>'
-    +(dateText?'<div class="cell-muted" style="margin-top:-6px;margin-bottom:12px;">'+escHtml(dateText)+'</div>':'')
-    +media
-    +(caption?'<p style="margin-top:12px;line-height:1.7;color:var(--ink-soft);">'+caption+'</p>':'')
-    +'<div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Close</button></div>');
+  const ids=evFeedMediaIds();const i=ids.indexOf(id);
+  if(i<0)return;
+  openMemoryViewer(ids,i);
+}
+function openAlbumViewer(key,startId){
+  const media=loadEventMemories().filter(m=>m.mediaType!=='text'&&m.mediaUrl);
+  const album=buildEventAlbums(media,loadEvents()).find(a=>a.key===key);
+  if(!album||!album.items.length){showToast('No memories in this album yet.');return;}
+  const ids=album.items.map(m=>m.id);
+  openMemoryViewer(ids,Math.max(0,ids.indexOf(startId)));
+}
+function openMemoryViewer(ids,index){
+  if(!ids||!ids.length)return;
+  let el=document.getElementById('mv');
+  if(!el){
+    el=document.createElement('div');el.id='mv';el.className='mv';
+    el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Memory viewer');
+    document.body.appendChild(el);
+    let start=null;
+    el.addEventListener('pointerdown',e=>{if(!e.target.closest('.mv-stage')||e.target.tagName==='VIDEO')return;start={x:e.clientX,y:e.clientY,t:Date.now()};});
+    el.addEventListener('pointerup',e=>{
+      if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y,s=start;start=null;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){mvStep(dx<0?1:-1);return;}
+      if(dy>90&&Math.abs(dy)>Math.abs(dx)){closeMemoryViewer();return;}
+      if(Math.abs(dx)<10&&Math.abs(dy)<10&&Date.now()-s.t<400)mvStageTap(e);
+    });
+    el.addEventListener('pointercancel',()=>{start=null;});
+  }
+  if(!mvState){document.addEventListener('keydown',mvKey);document.documentElement.classList.add('mv-open');}
+  mvState={ids:ids.slice(),index:Math.max(0,Math.min(index,ids.length-1)),prevFocus:mvState?mvState.prevFocus:document.activeElement};
+  el.classList.remove('mv-clean');
+  renderMemoryViewer();
+  requestAnimationFrame(()=>el.classList.add('show'));
+  const c=el.querySelector('.mv-close');if(c)c.focus({preventScroll:true});
+}
+function closeMemoryViewer(){
+  const el=document.getElementById('mv');if(!el||!mvState)return;
+  const prev=mvState.prevFocus;mvState=null;
+  document.removeEventListener('keydown',mvKey);
+  document.documentElement.classList.remove('mv-open');
+  el.classList.remove('show');
+  setTimeout(()=>{if(!mvState)el.innerHTML='';},220);
+  if(prev&&prev.isConnected&&prev.focus)prev.focus({preventScroll:true});
+}
+function mvKey(e){
+  if(!mvState)return;
+  if(e.key==='Escape'){e.preventDefault();closeMemoryViewer();}
+  else if(e.key==='ArrowRight'){e.preventDefault();mvStep(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();mvStep(-1);}
+  else if(e.key==='Tab'){
+    const el=document.getElementById('mv');const f=[...el.querySelectorAll('button:not([disabled]),video,a[href]')];
+    if(!f.length)return;const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+}
+function mvStep(d){
+  if(!mvState)return;const n=mvState.index+d;
+  if(n<0||n>=mvState.ids.length)return;
+  mvState.index=n;renderMemoryViewer();
+}
+function mvStageTap(e){
+  if(!mvState)return;const id=mvState.ids[mvState.index],now=Date.now();
+  if(mvLastTap.id===id&&now-mvLastTap.t<320){
+    clearTimeout(mvTapTimer);mvLastTap={id:'',t:0};
+    evHeartBurst(document.querySelector('#mv .mv-stage'));void evLikeIfNot(id);return;
+  }
+  mvLastTap={id,t:now};clearTimeout(mvTapTimer);
+  mvTapTimer=setTimeout(()=>{const el=document.getElementById('mv');if(el)el.classList.toggle('mv-clean');},320);
+}
+function evHeartBurst(host){
+  if(!host)return;
+  const s=document.createElement('span');s.className='heart-burst';s.setAttribute('aria-hidden','true');s.innerHTML=HX_I.heart;
+  host.appendChild(s);setTimeout(()=>s.remove(),900);
+}
+async function evLikeIfNot(id){
+  if(eventSocialStatus!=='ready'){showToast('Likes are not available right now.');return;}
+  if(eventSocialLikes.some(x=>x.memory_id===id&&x.member_id===getCurrentMemberId()))return;
+  await setMemoryLike(id,true);
+  if(mvState)renderMemoryViewer();
+}
+async function mvToggleLike(){
+  if(!mvState)return;const id=mvState.ids[mvState.index];
+  const liked=eventSocialLikes.some(x=>x.memory_id===id&&x.member_id===getCurrentMemberId());
+  if(!liked)evHeartBurst(document.querySelector('#mv .mv-stage'));
+  await setMemoryLike(id,!liked);
+  if(mvState)renderMemoryViewer();
+}
+function mvDelete(){
+  if(!mvState)return;const id=mvState.ids[mvState.index];
+  closeMemoryViewer();void deleteEventMemory(id);
+}
+// Feed photos: single tap opens the viewer, double tap likes with a heart burst.
+function onMemoryMediaTap(e,id){
+  const now=Date.now(),wrap=e.currentTarget.closest('.event-memory-media-wrap')||e.currentTarget;
+  if(mvLastTap.id===id&&now-mvLastTap.t<320){
+    clearTimeout(mvTapTimer);mvLastTap={id:'',t:0};
+    evHeartBurst(wrap);void evLikeIfNot(id);return;
+  }
+  mvLastTap={id,t:now};clearTimeout(mvTapTimer);
+  mvTapTimer=setTimeout(()=>{mvLastTap={id:'',t:0};void openEventMemory(id);},320);
+}
+function renderMemoryViewer(){
+  const el=document.getElementById('mv');if(!el||!mvState)return;
+  const all=loadEventMemories();
+  mvState.ids=mvState.ids.filter(id=>all.some(m=>m.id===id));
+  if(!mvState.ids.length){closeMemoryViewer();return;}
+  mvState.index=Math.min(mvState.index,mvState.ids.length-1);
+  const n=mvState.ids.length,i=mvState.index,mem=all.find(m=>m.id===mvState.ids[i]);
+  const ev=loadEvents().find(e=>e.id===mem.eventId);
+  const author=evMemberById(mem.createdByMemberId);
+  const dateText=mem.eventDate?new Date(mem.eventDate+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):(mem.createdAt?new Date(mem.createdAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'');
+  const isVideo=mem.mediaType==='video',title=escHtml(mem.title||(ev?ev.title:'Club memory'));
+  const ready=eventSocialStatus==='ready';
+  const likes=ready?eventSocialLikes.filter(x=>x.memory_id===mem.id):[];
+  const liked=likes.some(x=>x.member_id===getCurrentMemberId());
+  const comments=ready?eventSocialComments.filter(x=>x.memory_id===mem.id).length:0;
+  el.innerHTML='<div class="mv-backdrop" aria-hidden="true"></div>'
+    +'<div class="mv-top">'+(n>1&&n<=40?'<div class="mv-bars" aria-hidden="true">'+mvState.ids.map((_,k)=>'<i'+(k<=i?' class="on"':'')+'></i>').join('')+'</div>':'')
+    +'<div class="mv-head">'+(author?evAvatarHtml(author,'hub-avatar'):'<span class="hub-avatar">O</span>')
+    +'<div class="mv-who"><strong>'+escHtml(author?author.name:'Oasis Club')+'</strong><small>'+escHtml([ev?ev.title:'',dateText].filter(Boolean).join(' · '))+'</small></div>'
+    +(n>1?'<span class="mv-count">'+(i+1)+' / '+n+'</span>':'')
+    +'<button type="button" class="mv-close" aria-label="Close viewer" onclick="closeMemoryViewer()">'+HX_I.close+'</button></div></div>'
+    +'<div class="mv-stage">'+(isVideo?'<video class="mv-media" controls playsinline autoplay data-mv-src></video>':'<img class="mv-media" alt="'+title+'" draggable="false" data-mv-src>')+'</div>'
+    +(n>1?'<button type="button" class="mv-nav mv-prev" aria-label="Previous" onclick="mvStep(-1)"'+(i===0?' disabled':'')+'>'+HX_I.left+'</button><button type="button" class="mv-nav mv-next" aria-label="Next" onclick="mvStep(1)"'+(i===n-1?' disabled':'')+'>'+HX_I.right+'</button>':'')
+    +'<div class="mv-foot"><div class="mv-caption"><strong>'+title+'</strong>'+(mem.caption?'<p>'+escHtml(mem.caption)+'</p>':'')+'</div>'
+    +'<div class="mv-actions">'+(ready?'<button type="button" class="mv-btn" aria-pressed="'+liked+'" onclick="mvToggleLike()">'+HX_I.heart+likes.length+'<span class="sr-only"> likes</span></button>'+(comments?'<span class="mv-btn mv-btn--static">'+comments+' comment'+(comments===1?'':'s')+'</span>':''):'')
+    +(isOfficerSessionNow()?'<button type="button" class="mv-btn" aria-label="Delete memory" onclick="mvDelete()">'+HX_I.trash+'</button>':'')+'</div></div>';
+  const node=el.querySelector('[data-mv-src]'),bg=el.querySelector('.mv-backdrop');
+  void getCachedEventMediaObjectUrl(mem.mediaUrl).then(cached=>{
+    if(!node.isConnected)return;const src=cached||mem.mediaUrl;node.src=src;
+    if(!isVideo&&bg)bg.style.backgroundImage='url("'+src.replace(/"/g,'%22')+'")';
+  });
+  [i-1,i+1].forEach(k=>{const m=all.find(x=>x.id===mvState.ids[k]);if(m&&m.mediaType==='image'){const im=new Image();im.src=m.mediaUrl;}});
 }
 
 async function deleteEventMemory(id){

@@ -13,7 +13,8 @@ account. Keep it in testing until the checks below pass.
    Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the function.
    The existing app invokes the function with the project's public anon key.
 4. Publish the changed `index.html` using the app's normal deployment process.
-   A Daily room is private, limited to 31 connections and expires after 90 minutes.
+   A Daily room is private, uses the account's participant limit and expires after
+   90 minutes. Confirm the effective limit supports the club before a full event.
    An abandoned broadcast is marked ended when another live-feature request
    arrives after its expiry. The creator must end it explicitly to stop sooner.
 
