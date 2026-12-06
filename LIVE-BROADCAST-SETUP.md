@@ -1,29 +1,33 @@
-# Club live setup
+# Club live: Agora
 
-This is a first implementation, not yet deployed or verified against a Daily
-account. Keep it in testing until the checks below pass.
+This is an unverified integration. Do not deploy for club use until the checks
+below pass. End any broadcasts from the previous provider before switching.
 
-1. Apply `32_live_broadcasts.sql` once, followed by
-   `33_live_broadcast_security.sql` in the Supabase SQL editor. The second
-   migration removes direct access to the first migration's PIN-protected
-   functions and adds a PIN attempt limit. Apply it before enabling this feature.
-2. Create a Daily account and obtain its API key. Configure it as the Supabase
-   Edge Function secret `DAILY_API_KEY` (never paste it into the app or commit it).
-3. Deploy `supabase/functions/live-broadcast` using the Supabase CLI or dashboard.
-   Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the function.
-   The existing app invokes the function with the project's public anon key.
-4. Publish the changed `index.html` using the app's normal deployment process.
-   A Daily room is private, uses the account's participant limit and expires after
-   90 minutes. Confirm the effective limit supports the club before a full event.
-   An abandoned broadcast is marked ended when another live-feature request
-   arrives after its expiry. The creator must end it explicitly to stop sooner.
+1. Apply `32_live_broadcasts.sql` and `33_live_broadcast_security.sql` in that
+   order if they have not already been applied.
+2. Create an Agora account and an interactive live-streaming project. Enable
+   App Certificate token authentication. Enable **co-host token authentication**
+   for the project: Agora states that subscriber publishing restrictions only
+   work with this setting. Contact Agora support if it is unavailable. Test the
+   setting with a modified client before allowing club members to use the app.
+3. Configure `AGORA_APP_ID`, `AGORA_APP_CERTIFICATE`, and
+   `AGORA_COHOST_AUTH_CONFIRMED=true` as Supabase Edge Function secrets. Set the
+   last secret only after verifying the restriction. Never share the certificate
+   in chat or commit it. Supabase supplies its own URL and service role key.
+4. Deploy `supabase/functions/live-broadcast` and publish `index.html` together.
+   Test the Edge Function's npm dependency in the deployed runtime.
+5. Test with two members on desktop and mobile, including the installed app:
+   camera/microphone permissions, host rejoin, subscriber publishing denial with
+   an altered client, invalid PINs, simultaneous starts, ending, reconnecting,
+   expiry and autoplay. Check browser support and account usage in Agora.
 
-Before use, test two signed-in members on real devices, camera/microphone access,
-private-room access without a token, viewer publishing restrictions, failed PINs,
-simultaneous start attempts, host disconnect/rejoin, end/ejection, and expiry.
-Test on the installed mobile app as well as a browser. Daily usage is not capped
-automatically by this code: monitor the provider dashboard to prevent charges.
+The host must end the broadcast. The app asks connected browsers to leave after
+the database marks it ended, but this is client-side cooperation, not immediate
+provider-side ejection: an altered or disconnected client may remain connected
+until Agora enforces the token privileges. The 90-minute database expiry is
+processed only on a subsequent request; test actual Agora privilege expiry before
+relying on a cutoff. This code has no provider-side spending cap. Recording and
+replay are not implemented. Verify the account's free quota and suspension policy.
 
-Comments and reactions are persisted; the interface displays the latest 200 per
-broadcast. Local recording, replay uploads and the approval workflow are later
-phases and are not implemented. The old Facebook player is still present.
+References: [Agora web quickstart](https://docs.agora.io/en/realtime-media/rtc/get-started-sdk/web)
+and [token authentication](https://docs.agora.io/en/realtime-media/rtc/build/authenticate-users/deploy-token-server).
