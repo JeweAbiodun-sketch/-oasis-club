@@ -27,6 +27,14 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       return json({live: data?.status === 'live'});
     }
+    if (b.action === 'delete') {
+      const {data: secretary, error: roleError} = await admin.from('members').select('role').eq('id', memberId).single();
+      if (roleError) throw roleError;
+      if (secretary.role !== 'Secretary') return json({error: 'Only the Secretary can delete broadcasts.'}, 403);
+      const {error} = await admin.rpc('club_broadcast_delete', {p_member_id: memberId, p_pin: pin, p_broadcast_id: b.broadcastId});
+      if (error) throw error;
+      return json({ok: true});
+    }
     if (['history', 'conversation', 'post'].includes(b.action)) {
       const args: Record<string, unknown> = {p_member_id: memberId, p_pin: pin};
       if (b.action !== 'history') args.p_broadcast_id = b.broadcastId;
